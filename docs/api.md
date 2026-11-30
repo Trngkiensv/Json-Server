@@ -137,6 +137,8 @@ Supply your actual HTTPS URL for deployed testing. The script checks health, rea
 node scripts/smoke.js https://YOUR_NORTHFLANK_DOMAIN --keep
 ```
 
-After restart/redeploy, GET the printed URL and then DELETE it. A volume-backed deployment should preserve the new record. Do not interpret the original seed appearing as proof that new writes persist.
+After restart/redeploy, GET the printed URL and then DELETE it. A Neon-backed deployment (same database branch and namespace), or a file deployment with a persistent volume, should preserve the new record. Do not interpret the original seed appearing as proof that new writes persist. See [Vercel + Neon deployment](vercel-neon.md).
+
+With Neon, competing writes are checked against the database revision. A definite concurrent update returns 409; reload before retrying. A database connection/write failure returns 503, and an uncertain write is never automatically replayed. Successful responses are sent only after durable commit. API response shapes, filtering, pagination and validation are unchanged.
 
 Query syntax reference: [JSON Server 0.17.4](https://github.com/typicode/json-server/blob/v0.17.4/README.md).

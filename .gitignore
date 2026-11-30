@@ -1,4 +1,8 @@
 node_modules/
+.vercel/
+.codex/
+.agents/
+.aws/
 .env
 .env.*
 !.env.example

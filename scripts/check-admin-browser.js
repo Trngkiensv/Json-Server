@@ -2,12 +2,12 @@
 
 // Optional real-browser check using an installed Chromium/Edge executable.
 // No browser dependencies are added to this small API project.
-// Usage: node scripts/check-admin-browser.js "C:\...\msedge.exe"
+// Usage: node scripts/check-admin-browser.js [--neon] "C:\...\msedge.exe"
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
 const assert = require('node:assert/strict');
-const { spawn } = require('node:child_process');
+const { spawn, fork } = require('node:child_process');
 process.env.NODE_ENV = 'test';
 const { createApp } = require('../src/server');
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -36,15 +36,60 @@ async function connect(url) {
   };
 }
 
+async function launchNeonFixture(directory) {
+  // Keep the PostgreSQL WASM runtime outside the CDP/WebSocket process.
+  // The fixture uses a temporary in-memory database, never DATABASE_URL or .env.
+  const child = fork(path.join(__dirname, '..', 'tests', 'helpers', 'neon-browser-server.js'), [directory], {
+    windowsHide: true, execArgv: [], env: { NODE_ENV: 'test' }, stdio: ['ignore', 'pipe', 'pipe', 'ipc']
+  });
+  let output = '';
+  const capture = (chunk) => { output = (output + chunk).slice(-3000); };
+  child.stdout.on('data', capture); child.stderr.on('data', capture);
+  async function close() {
+    if (child.exitCode !== null || child.signalCode !== null) return;
+    await new Promise((resolve) => {
+      const timeout = setTimeout(() => child.kill(), 5000);
+      child.once('exit', () => { clearTimeout(timeout); resolve(); });
+      if (child.connected) child.send({ type: 'shutdown' }); else child.kill();
+    });
+  }
+  try {
+    const port = await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => { cleanup(); reject(new Error('PostgreSQL browser fixture startup timed out.')); }, 30000);
+      const failed = (error) => { cleanup(); reject(error); };
+      const exited = (code) => failed(new Error(`PostgreSQL browser fixture exited (${code}): ${output}`));
+      const message = (value) => {
+        if (value?.type === 'ready' && Number.isInteger(value.port) && value.port > 0) { cleanup(); resolve(value.port); }
+        else if (value?.type === 'error') failed(new Error('PostgreSQL browser fixture could not start.'));
+      };
+      const cleanup = () => {
+        clearTimeout(timeout); child.off('error', failed); child.off('exit', exited); child.off('message', message);
+      };
+      child.once('error', failed); child.once('exit', exited); child.on('message', message);
+    });
+    return { origin: `http://127.0.0.1:${port}`, close };
+  } catch (error) { await close(); throw error; }
+}
+
 async function main() {
-  const browserPath = process.argv[2];
+  const args = process.argv.slice(2);
+  const browserPath = args.find((arg) => arg !== '--neon');
+  const neonMode = args.includes('--neon');
   if (!browserPath) throw new Error('Supply the path of an installed Chrome/Edge executable.');
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'sunglasses-browser-'));
-  let server, browser, cdp;
+  let server, browser, cdp, neonFixture;
   try {
-    const app = createApp({ dbFile: path.join(directory, 'db.json'), host: '127.0.0.1', port: 0, corsOrigins: ['http://localhost:5173'] });
-    server = await new Promise((resolve) => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
-    const origin = `http://127.0.0.1:${server.address().port}`;
+    const config = { dbFile: path.join(directory, 'db.json'), host: '127.0.0.1', port: 0, corsOrigins: ['http://localhost:5173'] };
+    let origin;
+    if (neonMode) {
+      neonFixture = await launchNeonFixture(directory);
+      origin = neonFixture.origin;
+      console.log('Browser: using isolated PostgreSQL/PGlite state through the Neon adapter.');
+    } else {
+      const app = createApp(config);
+      server = await new Promise((resolve) => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
+      origin = `http://127.0.0.1:${server.address().port}`;
+    }
     const profile = path.join(directory, 'browser-profile');
     browser = spawn(browserPath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,1000', 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
     let browserLog = ''; browser.stderr.on('data', (chunk) => { browserLog += chunk; });
@@ -85,6 +130,7 @@ async function main() {
       await new Promise((resolve) => { const timeout = setTimeout(resolve, 5000); browser.once('exit', () => { clearTimeout(timeout); resolve(); }); browser.kill(); });
     }
     if (server) await new Promise((resolve) => { server.close(resolve); server.closeAllConnections(); });
+    if (neonFixture) await neonFixture.close();
     const resolved = path.resolve(directory);
     assert.equal(path.dirname(resolved).toLowerCase(), path.resolve(os.tmpdir()).toLowerCase());
     // Chromium's child processes can release the temporary profile slightly later.

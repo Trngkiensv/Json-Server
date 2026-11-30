@@ -1,0 +1,16 @@
+node_modules/
+.git/
+.codex/
+.agents/
+.aws/
+.env
+.env.*
+!.env.example
+data/
+tests/
+docs/
+coverage/
+*.log
+README.md
+Dockerfile
+.dockerignore

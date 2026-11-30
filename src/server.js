@@ -9,6 +9,7 @@ const { validateResource, isObject, isId } = require('./validation');
 const { applyDefaults } = require('./schema');
 const { mountAdmin, saveMigration } = require('./admin');
 const { mountStudio } = require('./mock-studio');
+const { createRemoteState } = require('./remote-state');
 
 function cors(origins) {
   return (req, res, next) => {
@@ -34,11 +35,16 @@ function cors(origins) {
 }
 
 function createApp(config) {
-  prepareDatabase(config.dbFile);
+  const remote = Boolean(config.store || config.databaseUrl);
+  if (config.isVercel && !remote) throw new Error('DATABASE_URL is required on Vercel.');
+  if (!remote) prepareDatabase(config.dbFile);
   const app = jsonServer.create();
-  const router = jsonServer.router(config.dbFile);
+  if (remote) app.disable('etag');
+  const sessions = remote ? createRemoteState(config.store || require('./neon-store').createNeonStore(config)) : null;
+  const router = sessions ? sessions.router : jsonServer.router(config.dbFile);
+  const persist = sessions ? sessions.persist : saveMigration;
   app.disable('x-powered-by');
-  // Northflank terminates HTTPS at its proxy. Preserve HTTPS in Link/Location.
+  // Deployment proxies terminate HTTPS. Preserve HTTPS in Link/Location.
   app.set('trust proxy', 1);
   app.use(cors(config.corsOrigins));
   app.use(jsonServer.defaults({
@@ -47,12 +53,14 @@ function createApp(config) {
     bodyParser: false,
     logger: process.env.NODE_ENV !== 'test'
   }));
-  app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+  if (remote) app.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  app.get('/health', sessions ? sessions.health : (_req, res) => res.json({ status: 'ok' }));
   app.get('/', (_req, res) => res.json({
     name: 'Sunglasses demo API', resources: RESOURCES, health: '/health', admin: '/admin/'
   }));
   app.use(jsonServer.bodyParser);
   app.use(bodyParser.text({ type: ['application/xml', 'text/xml', 'application/*+xml', 'text/plain'], limit: '100kb' }));
+  if (sessions) app.use((req, res, next) => { sessions.middleware(req, res, next).catch(next); });
   // The data dashboard always reads/writes records, even when public routes
   // serve static mock responses. Reuse the same resource validation and router.
   app.use((req, res, next) => {
@@ -64,8 +72,8 @@ function createApp(config) {
     req.url = req.url.slice(prefix.length);
     next();
   });
-  mountStudio(app, router, config, saveMigration);
-  mountAdmin(app, router, config);
+  mountStudio(app, router, config, persist);
+  mountAdmin(app, router, config, persist);
 
   // Let JSON Server perform all filtering, sorting and pagination. Only q changes:
   // escape RegExp syntax and map q to name_like for literal product-name search.
@@ -147,7 +155,7 @@ function start() {
   const app = createApp(config);
   const server = app.listen(config.port, config.host, () => {
     console.log(`JSON Server listening on http://${config.host}:${server.address().port}`);
-    console.log(`Runtime database: ${config.dbFile}`);
+    console.log(config.databaseUrl || config.store ? `Runtime database: Neon PostgreSQL (${config.databaseNamespace || 'sunglasses'})` : `Runtime database: ${config.dbFile}`);
   });
   server.on('error', (error) => { console.error(error.message); process.exitCode = 1; });
   let stopping = false;

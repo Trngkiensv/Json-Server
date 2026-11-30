@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "installCommand": "npm ci",
+  "cleanUrls": false,
+  "functions": {
+    "app.js": {
+      "includeFiles": "{seed/db.seed.json,sql/001-neon.sql}",
+      "excludeFiles": "{.env,.env.*,data/**}",
+      "maxDuration": 30
+    }
+  },
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html",
+      "permanent": false
+    }
+  ]
+}

@@ -11,7 +11,8 @@ try {
   if (!process.argv.includes('--confirm')) {
     throw new Error('This replaces local demo data. To reset explicitly: npm run db:reset -- --confirm');
   }
-  const { dbFile } = getConfig();
+  const { dbFile, databaseUrl } = getConfig();
+  if (databaseUrl) throw new Error('db:reset applies only to local JSON files. Choose a new DATABASE_NAMESPACE for fresh Neon demo data.');
   const localData = path.join(ROOT, 'data');
   const relative = path.relative(localData, dbFile);
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {

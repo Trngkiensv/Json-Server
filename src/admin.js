@@ -98,7 +98,7 @@ function template(resource, db) {
   return applyDefaults(resource, record, db);
 }
 
-function mountAdmin(app, router, config) {
+function mountAdmin(app, router, config, persist = saveMigration) {
   app.get('/admin-api/resources', (_req, res) => res.json({ version: 1, resources: RESOURCES.map((name) => ({ name, label: LABELS[name], count: router.db.get(name).size().value() })) }));
   app.use('/admin-api/:kind/:resource', (req, res, next) => {
     if (!RESOURCES.includes(req.params.resource)) return res.status(404).json({ error: 'Không tìm thấy tài nguyên.' });
@@ -114,7 +114,7 @@ function mountAdmin(app, router, config) {
     try {
       const migrated = migrateSchema(req.params.resource, req.body, router.db.getState());
       if (!migrated.state) return res.status(migrated.status).json({ error: migrated.error, ...(migrated.details ? { details: migrated.details } : {}) });
-      saveMigration(router, config.dbFile, migrated.state);
+      persist(router, config.dbFile, migrated.state);
       res.json(getSchema(req.params.resource, migrated.state));
     } catch (error) { next(error); }
   });

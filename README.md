@@ -2,7 +2,7 @@
 
 A standalone backend simulator for an existing React + TypeScript sunglasses shop. The workspace was empty, so this repository contains the API and integration examples.
 
-JSON Server turns arrays in a JSON file into REST resources. This project pins **json-server 0.17.4**: collection reads return arrays, detail reads return objects, and IDs stay numeric. A small Node wrapper adds validation, product-name search, configurable CORS, health checks, safe database initialization and a browser-based Mock Studio.
+JSON Server turns arrays into REST resources. This project pins **json-server 0.17.4**: collection reads return arrays, detail reads return objects, and IDs stay numeric. A small Node wrapper adds validation, product-name search, configurable CORS, health checks, safe database initialization and a browser-based Mock Studio. Storage can use a local JSON file or **Neon PostgreSQL**, including deployment on Vercel.
 
 ## Run locally
 
@@ -39,7 +39,9 @@ On macOS/Linux use `cp .env.example .env`. `npm start` and `npm run dev` load `.
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
 | `HOST` | `0.0.0.0` | Listen interface |
-| `DB_FILE` | `data/db.json` | Runtime database; relative paths resolve from this repository |
+| `DATABASE_URL` | Unset | Neon PostgreSQL connection string; setting it selects database storage |
+| `DATABASE_NAMESPACE` | `sunglasses`; `sunglasses-preview` for Vercel Preview | Separate saved states in the database; use a distinct Neon branch for each environment |
+| `DB_FILE` | `data/db.json` | Local file database when `DATABASE_URL` is absent; relative paths resolve from this repository |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated exact frontend origins |
 | `NODE_ENV` | Unset; example uses `development` | Use `production` when deployed |
 
@@ -87,7 +89,17 @@ Read the [complete endpoint and CRUD reference](docs/api.md), including runnable
 
 ## Storage
 
-`seed/db.seed.json` is the checked-in original. `data/db.json` is the ignored, writable local database. Startup creates the runtime directory, copies the seed **only if the database is absent**, then validates existing data. Invalid existing JSON fails startup without replacing the file. Each successful resource write is saved by JSON Server to disk. Custom schema definitions (`adminSchema`) and endpoint configurations/history (`mockStudio`) share this runtime file; their saves replace the file atomically. These internal keys are not exposed as raw REST resources. Request logs stay in memory and clear on restart.
+`seed/db.seed.json` is the checked-in original. With `DATABASE_URL` configured, the API stores the complete catalog, custom schema, mock endpoints, response variants, rules and history in Neon. Each namespace is a JSONB document in `public.app_state`; revision checks protect concurrent writes from separate Vercel instances. Missing namespaces are initialized from the seed once. Existing database contents are validated and preserved; deploying a changed seed does not replace them. Request logs remain bounded, in-memory data for each running instance.
+
+The optional `npm run db:init` command checks the Neon connection and initializes a missing namespace. To migrate the current local data **before** the namespace has been initialized, run:
+
+```sh
+npm run db:import -- data/db.json
+```
+
+The import validates the JSON and refuses to overwrite an existing namespace. Run it before `db:init` or the first API request if you want to retain local edits. See the [Vietnamese Vercel + Neon guide](docs/vercel-neon.md) for environment setup and migration steps. Connection strings belong only in server environment variables.
+
+Without `DATABASE_URL`, local development uses the ignored `data/db.json` file. Startup creates the runtime directory, copies the seed **only if the file is absent**, then validates existing data. Invalid existing JSON fails startup without replacing the file. Each successful resource write is saved by JSON Server to disk. Custom schema definitions (`adminSchema`) and endpoint configurations/history (`mockStudio`) share this runtime file; their saves replace the file atomically. These internal keys are not exposed as raw REST resources.
 
 Stop the server before explicitly resetting local development data:
 
@@ -97,7 +109,7 @@ npm run db:reset -- --confirm
 
 Reset makes a backup before replacing local data. It requires confirmation, allows only `NODE_ENV=development` or unset, and refuses paths outside this repository's `data/` directory. It cannot reset a production `/data` mount. Restart the development server after reset or manual database edits.
 
-Persistent deployment requires a volume mounted at `/data` and `DB_FILE=/data/db.json`. Normal container filesystems are ephemeral; setting the variable alone does not provide persistence. Run one replica and one writer process. Back up the volume before manual repairs; changing the seed in Git does not migrate an existing database.
+File-based container deployment requires a volume mounted at `/data` and `DB_FILE=/data/db.json`. Normal container filesystems are ephemeral; setting the variable alone does not provide persistence. In file mode, run one replica and one writer process. Back up the volume before manual repairs; changing the seed in Git does not migrate an existing database. Vercel requires `DATABASE_URL` and refuses file mode.
 
 ## React and Beeceptor migration
 
@@ -107,7 +119,7 @@ Set this in your existing Vite project's `.env.local`, then restart Vite:
 VITE_API_BASE_URL=http://localhost:3000
 ```
 
-For deployment use `VITE_API_BASE_URL=https://YOUR_NORTHFLANK_DOMAIN`, replacing the placeholder with your actual API HTTPS URL. [The React guide](docs/react-integration.md) shows how to preserve `useAPI<T>(url)`, resolve API image paths, load products/details/banners, create orders and perform CRUD. It also explains replacing Beeceptor URLs without changing your router or cart architecture. A copyable environment example is in [examples/frontend.env.example](examples/frontend.env.example).
+For deployment use `VITE_API_BASE_URL=https://YOUR_API_DOMAIN`, replacing the placeholder with your Vercel or other API HTTPS URL. [The React guide](docs/react-integration.md) shows how to preserve `useAPI<T>(url)`, resolve API image paths, load products/details/banners, create orders and perform CRUD. It also explains replacing Beeceptor URLs without changing your router or cart architecture. A copyable environment example is in [examples/frontend.env.example](examples/frontend.env.example). Never give the React frontend `DATABASE_URL`.
 
 ## Verification
 
@@ -117,6 +129,8 @@ npm test
 ```
 
 Tests launch real HTTP servers with isolated temporary database copies. They cover the dataset and first ten attributes, direct response shapes, name search, filters, sorting, pagination/CORS headers, every image URL, all-resource CRUD, validation, missing resources, reset restrictions and persistence across fresh processes. Admin coverage includes schema migrations and Mock Studio endpoints, response variants, route matching, delay, history and private metadata. Tests never use the production `DB_FILE`.
+
+Neon mode is tested with real PostgreSQL SQL in an isolated PGlite database: concurrent revision checks, cold instances, schema/rule persistence, import safety, gzip responses and database failures. Tests never use the application's `DATABASE_URL`. The optional live test requires a separate `NEON_TEST_DATABASE_URL`. Use `npm run test:browser:neon -- PATH_TO_BROWSER` for the full browser workflow against the isolated PostgreSQL adapter.
 
 To check both browser interfaces with an installed Edge or Chrome executable:
 
@@ -131,6 +145,12 @@ node scripts/smoke.js http://localhost:3000
 ```
 
 This reads health/products, creates a temporary category, reads it and deletes it. See [verification results](docs/verification.md) for checks actually executed in this workspace.
+
+## Vercel and Neon
+
+The root `app.js` exports Express without opening a port. `vercel.json` selects the Express framework and includes the seed in the function bundle; Vercel serves `public/` assets from its CDN. Connect the GitHub repository, select Node.js 22.x, set `DATABASE_URL`, `DATABASE_NAMESPACE` and `CORS_ORIGINS`, and deploy. Use a separate Neon branch for Preview deployments. [Official Express support](https://vercel.com/docs/frameworks/backend/express).
+
+Open `https://YOUR_PROJECT.vercel.app/admin/` for Mock Studio, `/admin/data.html` for real data, and `/products` for the API. Data and rule changes persist in Neon across redeployments. No persistent disk or `DB_FILE` configuration is needed on Vercel. The [Vietnamese deployment guide](docs/vercel-neon.md) includes the exact settings, safe local-data import and verification steps.
 
 ## Docker and Northflank
 
@@ -147,7 +167,7 @@ Follow the [Northflank guide](docs/northflank.md) for GitHub, build settings, po
 
 This API and its browser admin are publicly writable, with no login or roles. Anyone who can reach them can modify demo data, custom field definitions and mock endpoints. CORS restricts browsers; it is not authentication and does not prevent command-line clients from writing. Do not store personal information, payment details or secrets here, or embed privileged tokens in Vite code.
 
-Orders store demo snapshots and validate totals and variants. They perform no payment, stock decrement, reservation or transaction. The file store is for a small university demo, with no multi-process coordination or production commerce guarantees. JSON Server may cascade product deletion to related reviews; order item snapshots remain historical.
+Orders store demo snapshots and validate totals and variants. They perform no payment, stock decrement, reservation or inventory transaction. Both storage modes are intended for a small demo, with no production commerce guarantees. The local file store has no multi-process coordination; Neon protects concurrent state updates but still stores one complete JSON document per namespace. JSON Server may cascade product deletion to related reviews; order item snapshots remain historical.
 
 | Symptom | Check |
 | --- | --- |
@@ -157,8 +177,8 @@ Orders store demo snapshots and validate totals and variants. They perform no pa
 | Write returns 415 | Add `Content-Type: application/json` |
 | API returns the same body for every request | Check whether the endpoint is using a static Mock response; switch to Live for JSON Server filtering and CRUD |
 | Images are missing in React | Resolve `/images/...` against the API origin as shown in the React guide |
-| Deployment won't start | Check Docker context, runtime variables, logs and volume permissions |
-| Data disappears on redeploy | Verify `/data` is a mounted persistent volume and one replica is running |
+| Deployment won't start or API returns 503 | On Vercel, check `DATABASE_URL`, Neon access and other server environment variables; for Docker check logs and volume permissions |
+| Data disappears on redeploy | On Vercel, verify that the same Neon branch and namespace are configured; in file mode verify the persistent volume and one replica |
 | Existing database is invalid | Back it up and repair it; startup deliberately preserves it |
 | Port is already in use | Stop the existing process or change `PORT` |
 

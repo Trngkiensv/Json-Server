@@ -17,7 +17,7 @@ let directory, server, seed;
 function launch(dbFile) {
   return spawn(process.execPath, [ENTRY], {
     cwd: ROOT, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, NODE_ENV: 'test', HOST: '127.0.0.1', PORT: '0', DB_FILE: dbFile, CORS_ORIGINS: ORIGIN }
+    env: { ...process.env, DATABASE_URL: '', DATABASE_NAMESPACE: 'tests', VERCEL: '', VERCEL_ENV: '', NODE_ENV: 'test', HOST: '127.0.0.1', PORT: '0', DB_FILE: dbFile, CORS_ORIGINS: ORIGIN }
   });
 }
 
@@ -338,7 +338,7 @@ test('reset refuses production, missing confirmation, and a database outside loc
     [{ NODE_ENV: 'production' }, ['--confirm']], [{ NODE_ENV: 'development' }, []],
     [{ NODE_ENV: 'development', DB_FILE: path.join(directory, 'db.json') }, ['--confirm']]
   ]) {
-    const result = spawnSync(process.execPath, [script, ...args], { cwd: ROOT, env: { ...process.env, ...env }, windowsHide: true, encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [script, ...args], { cwd: ROOT, env: { ...process.env, DATABASE_URL: '', VERCEL: '', ...env }, windowsHide: true, encoding: 'utf8' });
     assert.notEqual(result.status, 0);
   }
 });
@@ -350,7 +350,7 @@ test('explicit development reset restores the seed and preserves a backup in an 
   try {
     await fs.writeFile(dbFile, previous);
     const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'reset-db.js'), '--confirm'], {
-      cwd: ROOT, env: { ...process.env, NODE_ENV: 'development', DB_FILE: dbFile }, windowsHide: true, encoding: 'utf8'
+      cwd: ROOT, env: { ...process.env, DATABASE_URL: '', VERCEL: '', NODE_ENV: 'development', DB_FILE: dbFile }, windowsHide: true, encoding: 'utf8'
     });
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(JSON.parse(await fs.readFile(dbFile, 'utf8')), seed);

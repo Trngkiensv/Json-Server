@@ -143,7 +143,7 @@
     $('response-body').readOnly = live; $('response-headers').readOnly = live;
     $('response-status').disabled = live; $('endpoint-delay').disabled = live;
     $('request-note').textContent = live && !['GET', 'HEAD'].includes($('endpoint-method').value)
-      ? 'Chế độ dữ liệu thật: request này sẽ sửa dữ liệu trong db.json.'
+      ? 'Chế độ dữ liệu thật: request này sẽ cập nhật dữ liệu đang lưu.'
       : 'Thay :id trong URL bằng giá trị bạn muốn thử. API xét Rules trước, rồi dùng response mặc định.';
     $('try-body-wrap').hidden = ['GET', 'HEAD'].includes($('endpoint-method').value);
     $('endpoint-enabled').setAttribute('aria-label', state.endpoint?.native ? 'Bật cấu hình endpoint (tắt để dùng JSON Server gốc)' : 'Bật endpoint');

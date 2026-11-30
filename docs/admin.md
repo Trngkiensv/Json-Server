@@ -54,7 +54,7 @@ Mỗi response có tối đa 10 rule. Nhóm gốc ở độ sâu 1 và có thể
 
 Giá trị so sánh được nhập dưới dạng chuỗi; số, boolean và `null` trong request có dạng chuỗi tương ứng khi so sánh Equal. Chuỗi rỗng, `false` và `0` vẫn là giá trị tồn tại; một thuộc tính thiếu chỉ khớp **Does not exist**. **Includes** kiểm tra thành viên của mảng hoặc chuỗi con; **Contains** kiểm tra chuỗi con. So sánh số chỉ nhận giá trị số hữu hạn. Điều kiện body/JSONPath/XML chỉ xét body tối đa 100 KiB; XML tối đa 3000 node và truy vấn chọn tối đa 500 giá trị. Request XML/text lớn hơn giới hạn parser trả 413.
 
-Khung gọi thử cho phép nhập header dạng JSON, chọn Content-Type JSON/XML/text và nhập body tương ứng. Có thể kiểm tra nguồn Query String bằng URL gọi thử, ví dụ `/users/42?status=active`. Rule được lưu cùng response trong `db.json`, nằm trong lịch sử và giữ lại sau khi khởi động lại API.
+Khung gọi thử cho phép nhập header dạng JSON, chọn Content-Type JSON/XML/text và nhập body tương ứng. Có thể kiểm tra nguồn Query String bằng URL gọi thử, ví dụ `/users/42?status=active`. Rule được lưu cùng response trong Neon khi có `DATABASE_URL`, hoặc trong `db.json` ở chế độ file local; cấu hình và lịch sử được giữ sau khi khởi động lại API.
 
 ## Nhiều response, lịch sử và nhật ký
 
@@ -72,7 +72,7 @@ Bấm **Chỉnh JSON response** hoặc chuyển chế độ sang **Mock response
 
 Chuyển lại **Live** hoặc tắt cấu hình mock để dùng JSON Server gốc. Nút xóa/khôi phục trên endpoint gốc xóa cấu hình mock cùng lịch sử của endpoint đó rồi đưa nó về Live; không xóa dữ liệu tài nguyên. Với endpoint tùy chỉnh, nút xóa loại bỏ endpoint cùng các response của nó. Tắt endpoint tùy chỉnh khiến đường dẫn đó không còn được endpoint này phục vụ.
 
-Khi gọi thử một request ghi ở chế độ Live, dữ liệu trong `db.json` sẽ thay đổi như khi frontend gọi REST API. Trang Dữ liệu sử dụng đường dẫn quản trị riêng để luôn đọc và sửa các bản ghi thật, kể cả khi `/products` hoặc endpoint công khai khác đang trả response mock. Các thay đổi bản ghi không tự thay đổi body response mock đã lưu; sửa body đó trong Mock Studio nếu muốn cập nhật.
+Khi gọi thử một request ghi ở chế độ Live, dữ liệu thật sẽ thay đổi như khi frontend gọi REST API. Trang Dữ liệu sử dụng đường dẫn quản trị riêng để luôn đọc và sửa các bản ghi thật, kể cả khi `/products` hoặc endpoint công khai khác đang trả response mock. Các thay đổi bản ghi không tự thay đổi body response mock đã lưu; sửa body đó trong Mock Studio nếu muốn cập nhật.
 
 ## Quản lý bản ghi
 
@@ -115,11 +115,13 @@ Sau lần lưu cấu trúc đầu tiên của một tài nguyên, các POST/PUT/
 
 ## Lưu trữ và triển khai
 
-Dữ liệu, cấu trúc tùy chỉnh và cấu hình mock nằm chung trong runtime `DB_FILE` (`data/db.json` ở local). Khóa nội bộ `adminSchema` lưu cấu trúc trường; `mockStudio` lưu endpoint, các response và lịch sử. Cấu hình được phục hồi sau khi khởi động lại. Lần lưu cấu trúc hoặc endpoint kiểm tra cấu hình mới rồi thay thế file nguyên khối; không thay đổi seed. Các khóa nội bộ không có resource REST công khai `/adminSchema`, `/mockStudio` hay `/db` để đọc/ghi toàn bộ database.
+Dữ liệu, cấu trúc tùy chỉnh và cấu hình mock được lưu trong Neon PostgreSQL khi đặt `DATABASE_URL`; khi không có biến này ở local, ứng dụng dùng runtime `DB_FILE` (`data/db.json`). Khóa nội bộ `adminSchema` lưu cấu trúc trường; `mockStudio` lưu endpoint, các response và lịch sử. Cấu hình được phục hồi sau khi khởi động lại. Ở chế độ Neon, mỗi request đọc snapshot mới và kiểm tra revision khi lưu; nếu request khác đã ghi trước, API trả 409 để bạn tải lại rồi thử lại. API chỉ báo lưu thành công sau khi PostgreSQL xác nhận. Chế độ file thay file nguyên khối khi lưu schema/endpoint. Các khóa nội bộ không có resource REST công khai `/adminSchema`, `/mockStudio` hay `/db` để đọc/ghi toàn bộ database.
+
+Deploy Vercel dùng Neon, không cần volume hoặc file JSON có thể ghi. Xem [hướng dẫn Vercel + Neon](vercel-neon.md) để import dữ liệu local, đặt secret và tách môi trường Preview/Production. Request logs vẫn nằm trong bộ nhớ từng instance, nên có thể mất hoặc khác nhau giữa các instance Vercel; lịch sử cấu hình được lưu bền vững trong Neon.
 
 Nếu cấu trúc đã được một trình duyệt khác thay đổi, lưu với revision cũ trả 409. Tải lại cấu trúc rồi thực hiện lại thay đổi để tránh ghi đè phiên bản mới hơn.
 
-Trên Northflank, cấu trúc, endpoint và dữ liệu chỉ bền vững khi `DB_FILE=/data/db.json` nằm trên volume thật. Giữ một replica. `npm run db:reset -- --confirm` ở môi trường phát triển sẽ khôi phục seed, xóa cả cấu trúc tùy chỉnh và cấu hình mock của bản runtime đó sau khi tạo bản sao lưu.
+Nếu dùng chế độ file trên Northflank, cấu trúc, endpoint và dữ liệu chỉ bền vững khi `DB_FILE=/data/db.json` nằm trên volume thật; giữ một replica. `npm run db:reset -- --confirm` chỉ áp dụng file local trong môi trường phát triển, sau khi tạo bản sao lưu. Lệnh từ chối khi đang cấu hình Neon; muốn bộ dữ liệu Neon mới, chọn một `DATABASE_NAMESPACE` chưa dùng.
 
 Giao diện này sử dụng API demo công khai, **chưa có đăng nhập hay phân quyền**. Ai truy cập được API có thể sửa dữ liệu, cấu trúc và endpoint mock; không nhập thông tin thật hoặc dữ liệu thanh toán. CORS không thay thế xác thực. Không dùng cấu hình này như trang quản trị thương mại thực tế.
 
@@ -152,4 +154,4 @@ PUT cấu trúc nhận `{ "revision": 0, "fields": [...] }`, gồm đầy đủ 
 npm run test:browser -- 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 ```
 
-Lệnh này mở trình duyệt ẩn với profile và database riêng để kiểm tra hai giao diện, gồm chỉnh/gọi endpoint mock, CRUD dữ liệu, lỗi JSON, cấu trúc trường và bố cục máy tính/điện thoại. Ảnh kiểm tra dữ liệu nằm trong `data/admin-desktop.png` và `data/admin-mobile.png`; ảnh Mock Studio nằm trong `data/studio-desktop.png` và `data/studio-mobile.png`.
+Lệnh này mở trình duyệt ẩn với profile và database riêng để kiểm tra hai giao diện, gồm chỉnh/gọi endpoint mock, CRUD dữ liệu, lỗi JSON, cấu trúc trường và bố cục máy tính/điện thoại. Dùng `npm run test:browser:neon -- 'PATH_TO_BROWSER'` để chạy cùng luồng với PostgreSQL/PGlite tạm qua adapter Neon; lệnh không dùng database Neon thật. Ảnh kiểm tra dữ liệu nằm trong `data/admin-desktop.png` và `data/admin-mobile.png`; ảnh Mock Studio nằm trong `data/studio-desktop.png` và `data/studio-mobile.png`.

@@ -11,15 +11,23 @@
     "dev": "node --env-file-if-exists=.env --watch src/server.js",
     "test": "node --test tests/*.test.js",
     "test:browser": "node scripts/check-admin-browser.js",
+    "test:browser:neon": "node scripts/check-admin-browser.js --neon",
     "validate:seed": "node scripts/validate-seed.js",
-    "db:reset": "node --env-file-if-exists=.env scripts/reset-db.js"
+    "db:reset": "node --env-file-if-exists=.env scripts/reset-db.js",
+    "db:init": "node --env-file-if-exists=.env scripts/neon-init.js",
+    "db:import": "node --env-file-if-exists=.env scripts/neon-import.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
     "@xmldom/xmldom": "0.9.12",
     "body-parser": "1.20.9",
+    "express": "4.22.3",
     "json-server": "0.17.4",
     "jsonpath-plus": "11.3.0",
     "re2js": "2.10.0",
     "xpath": "0.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1"
   }
 }
