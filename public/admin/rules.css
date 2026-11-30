@@ -1,0 +1,74 @@
+/* A charcoal surface, quiet borders and mint actions keep rules readable. */
+:root{color-scheme:dark}
+.rules-subtitle{font-size:11px;color:#929ba8;margin-top:8px}
+.rules-notice{padding:13px 14px;margin:20px 0!important;border:1px solid #2c353a;background:#141a1d;border-radius:8px;line-height:1.7}
+.rule-priority-note{color:#7e8996;font-size:10px;line-height:1.8;padding-top:20px}
+.rules-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:50px 20px 35px;color:#d4dbe2}
+.rules-empty-icon{font-size:30px;color:#41c9a9;display:grid;place-items:center;width:58px;height:58px;background:#182823;border:1px solid #2b493c;border-radius:16px;margin-bottom:17px}
+.rules-empty strong{font-size:14px}.rules-empty p{font-size:11px;color:#8f9ba7;line-height:1.8;margin-top:10px}
+.rule-card{border:1px solid #30383e;border-radius:9px;padding:16px;background:#14181c;margin-top:12px;overflow:hidden}
+.rule-card.is-disabled{opacity:.65}
+.rule-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rule-card-title{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.rule-card-title strong{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.rule-state-dot{width:6px;height:6px;background:#41c9a9;border-radius:50%;flex-shrink:0}
+.is-disabled .rule-state-dot{background:#626d79}
+.rule-card-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.rule-card-actions .small-button{font-size:9px;padding:5px 8px;min-height:27px}
+.rule-toggle{font-size:9px;padding:5px 7px;color:#78c9b1;border:1px solid #2b4b3e;border-radius:5px;background:#16291f}
+.is-disabled .rule-toggle{background:#21262c;border-color:#3e4650;color:#9da8b5}
+.rule-card-summary{font:10px/1.9 Consolas,monospace;color:#94a79d;margin-top:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.rule-dialog{width:860px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);border-radius:20px;padding:28px 30px;background:#0b0d0f;color:#e7e8eb;border:1px solid #292b30;overflow:auto;scrollbar-width:thin}
+.rule-dialog form{min-width:0}
+.rule-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rule-dialog-heading h2{font-size:23px;font-weight:650;letter-spacing:-.5px;color:#e8e9ed}
+.rule-close{font-size:27px;font-weight:300;color:#7b828e;padding:0;line-height:1;width:28px;height:28px;border-radius:6px;flex-shrink:0}
+.rule-close:hover{color:#e3e7ed;background:#22262b}
+.rule-dialog .rule-intro{font-size:16px;line-height:1.5;color:#989eaa;margin:31px 0 20px}
+.rule-dialog .rule-name-label{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:13px;color:#989eaa;margin:0 0 25px}
+.rule-name-label input{max-width:340px;font-size:13px;border-radius:8px;padding:9px 12px;background:#0c0e10;color:#e3e6eb}
+.rule-match{display:flex;align-items:center;gap:13px;margin-bottom:16px;min-width:0;flex-wrap:wrap}
+.rule-match-label{font-size:15px;font-weight:550;color:#a0a5af}
+.rule-segmented{display:flex;gap:3px;border:1px solid #2e3035;border-radius:14px;padding:4px;background:#101215}
+.rule-segmented button{color:#9399a5;font-size:15px;font-weight:600;padding:7px 13px;border-radius:10px;line-height:1.2}
+.rule-segmented button.active{background:#23252b;color:#e6e8eb}
+.rule-segmented button:hover{color:#e7e9ee}
+.rule-match-description{font-size:12px;color:#9097a3;line-height:1.5}
+.rule-group{min-width:0}
+.rule-group-children{border-left:1px solid #272a2f;padding-left:18px;min-width:0}
+.rule-group .rule-group{margin:21px 0 16px}
+.rule-group .rule-group .rule-match{gap:9px}
+.rule-group .rule-group .rule-match-description{font-size:11px}
+.rule-condition{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 20px;gap:12px;align-items:end;margin-bottom:14px;position:relative;min-width:0}
+.rule-dialog .rule-condition label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#989faa;margin:0;min-width:0}
+.rule-dialog .rule-condition input,.rule-dialog .rule-condition select{width:100%;padding:11px 12px;font-size:15px;line-height:1.3;border:1px solid #2d3035;border-radius:12px;background:#0b0d0f;color:#e1e3e7;height:45px;min-width:0}
+.rule-dialog .rule-condition input::placeholder{color:#838c99}
+.rule-dialog .rule-condition input:disabled{color:#646e7b;background:#121619}
+.rule-dialog .rule-condition select{padding-right:18px}
+.rule-dialog optgroup{color:#929aa8;background:#15181d}
+.rule-dialog option{color:#e3e6eb;background:#15181d}
+.rule-remove-condition,.rule-remove-group{color:#727d8b;font-size:22px;padding:0;line-height:1;width:20px;height:30px;margin-bottom:7px;flex-shrink:0}
+.rule-remove-condition:hover:not(:disabled),.rule-remove-group:hover{color:#e38b9c}
+.rule-remove-condition:disabled{opacity:0;pointer-events:none}
+.rule-remove-group{margin:0 0 0 auto}
+.rule-group-actions{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:3px;margin-top:2px}
+.rule-dialog .rule-group-actions button{font-size:14px;padding:9px 12px;color:#e3e5e9;border:1px solid #2d3035;border-radius:12px;background:#0b0d0f;font-weight:550}
+.rule-dialog .rule-group-actions button:hover:not(:disabled){background:#1b2025;border-color:#444d57}
+.rule-preview-box{margin-top:25px;padding:20px 19px;background:#111316;border:1px solid #2b2d32;border-radius:16px;min-width:0}
+.rule-dialog .rule-preview-box>p{font-size:13px;color:#949ca8;font-weight:500;margin:0 0 12px}
+.rule-preview{border-left:2px solid #2c3036;padding-left:13px;font-size:16px;color:#e2e5e9;line-height:1.8;overflow-wrap:anywhere}
+.preview-condition{white-space:normal}
+.rule-preview code{font:13px/1.5 Consolas,monospace;border:1px solid #353942;background:#22252b;border-radius:9px;padding:3px 6px;white-space:pre-wrap;word-break:break-word;color:#d7dfe7}
+.preview-operator{display:inline-block;font-size:11px;color:#65bea6;font-weight:600;padding:2px 9px}
+.preview-group{display:inline}
+.rule-dialog .rule-error{padding:13px 15px;color:#f0a8b7;background:#301c24;border:1px solid #603340;border-radius:9px;font-size:12px;line-height:1.8;margin:18px 0 0}
+.rule-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #24282d;margin-top:25px;padding-top:22px}
+.rule-limit{color:#727d8a;font-size:10px}
+.rule-dialog-footer .dialog-actions{margin:0;gap:10px;flex-shrink:0}
+.rule-dialog-footer .primary-button,.rule-dialog-footer .secondary-button{font-size:15px;font-weight:550;padding:12px 21px;border-radius:12px;min-height:44px}
+.rule-dialog-footer .primary-button{background:#41c9a9;color:#052a23}
+.rule-dialog-footer .primary-button:hover{background:#66d6b9}
+.rule-dialog-footer .secondary-button{background:#0b0d0f;color:#e3e6eb;border:1px solid #292e34}
+@media(max-width:1200px){.request-header-details{grid-column:1}.request-panel>.request-header-details{margin-top:0}.request-panel .try-output{grid-row:3/10}.rule-dialog{width:860px}}
+@media(max-width:760px){.editor-tabs{gap:15px;overflow-x:auto;scrollbar-width:thin}.editor-tabs>[role=tab]{flex-shrink:0}.editor-tabs .format-button{flex-shrink:0}.request-panel>.request-header-details{margin-top:15px}.rule-dialog{padding:23px 20px;border-radius:17px}.rule-dialog-heading h2{font-size:21px}.rule-dialog .rule-intro{font-size:14px;margin-top:25px}.rule-dialog .rule-name-label{font-size:12px;align-items:start;flex-direction:column;gap:7px;margin-bottom:21px}.rule-name-label input{max-width:none;width:100%}.rule-condition{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding-right:22px}.rule-remove-condition{position:absolute;right:0;bottom:5px}.rule-group-children{padding-left:12px}.rule-dialog .rule-condition input,.rule-dialog .rule-condition select{font-size:13px;padding:10px 9px;height:42px;border-radius:10px}.rule-dialog .rule-condition label{font-size:12px}.rule-match{gap:9px}.rule-match-description{flex-basis:100%;margin-left:0;font-size:11px}.rule-dialog .rule-group-actions button{font-size:12px;padding:9px 10px}.rule-preview-box{padding:17px 14px}.rule-preview{font-size:13px;padding-left:10px}.rule-preview code{font-size:11px}.rule-dialog-footer{align-items:end;gap:12px}.rule-limit{max-width:100px;font-size:9px;line-height:1.7}.rule-dialog-footer .primary-button,.rule-dialog-footer .secondary-button{font-size:13px;padding:11px 15px}.rule-card-heading{align-items:start}.rule-card-actions{flex-wrap:wrap}.rule-group .rule-group .rule-group .rule-condition{grid-template-columns:1fr;padding-right:19px}}
+@media(prefers-reduced-motion:reduce){.rule-dialog{scroll-behavior:auto}}

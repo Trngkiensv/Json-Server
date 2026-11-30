@@ -1,0 +1,2414 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Classic Black",
+      "price": 450000,
+      "image": "/images/product-1-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Gọng vuông đen gọn gàng, dễ kết hợp trong nhịp sống hằng ngày.",
+      "sku": "SG-001",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p1-c1",
+          "name": "Đen than",
+          "hex": "#24262B",
+          "images": [
+            "/images/product-1-color-1-front.svg",
+            "/images/product-1-color-1-angle.svg",
+            "/images/product-1-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p1-c2",
+          "name": "Xám đá",
+          "hex": "#747A80",
+          "images": [
+            "/images/product-1-color-2-front.svg",
+            "/images/product-1-color-2-angle.svg",
+            "/images/product-1-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p1-c1",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "colorId": "p1-c1",
+          "size": "M",
+          "stock": 6
+        },
+        {
+          "colorId": "p1-c1",
+          "size": "L",
+          "stock": 8
+        },
+        {
+          "colorId": "p1-c2",
+          "size": "S",
+          "stock": 9
+        },
+        {
+          "colorId": "p1-c2",
+          "size": "M",
+          "stock": 11
+        },
+        {
+          "colorId": "p1-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Classic Black",
+          "paragraphs": [
+            "Classic Black bắt đầu từ dáng vuông quen thuộc với phần viền rõ ràng. Bảng màu tối giản giúp tổng thể trang phục thêm mạch lạc."
+          ],
+          "image": "/images/product-1-color-1-angle.svg",
+          "imageAlt": "Classic Black, góc nghiêng màu Đen than — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Classic Black",
+          "paragraphs": [
+            "Thử phối với áo thun trơn, sơ mi sáng màu hoặc blazer. Xám đá là một lựa chọn khác khi bạn muốn thay đổi sắc đen quen thuộc."
+          ],
+          "image": "/images/product-1-color-2-detail.svg",
+          "imageAlt": "Classic Black, chi tiết màu Xám đá — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Round Honey",
+      "price": 390000,
+      "image": "/images/product-2-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Dáng tròn và tông mật ong ấm áp cho những buổi dạo phố.",
+      "sku": "SG-002",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p2-c1",
+          "name": "Mật ong",
+          "hex": "#B77A35",
+          "images": [
+            "/images/product-2-color-1-front.svg",
+            "/images/product-2-color-1-angle.svg",
+            "/images/product-2-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p2-c2",
+          "name": "Nâu trà",
+          "hex": "#76523D",
+          "images": [
+            "/images/product-2-color-2-front.svg",
+            "/images/product-2-color-2-angle.svg",
+            "/images/product-2-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p2-c1",
+          "size": "S",
+          "stock": 7
+        },
+        {
+          "colorId": "p2-c1",
+          "size": "M",
+          "stock": 9
+        },
+        {
+          "colorId": "p2-c1",
+          "size": "L",
+          "stock": 11
+        },
+        {
+          "colorId": "p2-c2",
+          "size": "S",
+          "stock": 12
+        },
+        {
+          "colorId": "p2-c2",
+          "size": "M",
+          "stock": 14
+        },
+        {
+          "colorId": "p2-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Round Honey",
+          "paragraphs": [
+            "Round Honey kết hợp đường tròn đều với sắc nâu vàng. Phom mềm tạo điểm nhấn cho những bộ đồ có nhiều đường thẳng."
+          ],
+          "image": "/images/product-2-color-1-angle.svg",
+          "imageAlt": "Round Honey, góc nghiêng màu Mật ong — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Round Honey",
+          "paragraphs": [
+            "Áo linen và quần màu kem là gợi ý phối cùng Round Honey. Nâu trà mang lại sắc độ trầm hơn trong cùng một kiểu dáng."
+          ],
+          "image": "/images/product-2-color-2-detail.svg",
+          "imageAlt": "Round Honey, chi tiết màu Nâu trà — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Aviator Gold",
+      "price": 590000,
+      "image": "/images/product-3-color-1-front.svg",
+      "categoryId": 3,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Phom phi công màu vàng dịu, gợi tinh thần cổ điển.",
+      "sku": "SG-003",
+      "frameShape": "aviator",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p3-c1",
+          "name": "Vàng champagne",
+          "hex": "#B59A57",
+          "images": [
+            "/images/product-3-color-1-front.svg",
+            "/images/product-3-color-1-angle.svg",
+            "/images/product-3-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p3-c2",
+          "name": "Bạc nhạt",
+          "hex": "#A6ADB2",
+          "images": [
+            "/images/product-3-color-2-front.svg",
+            "/images/product-3-color-2-angle.svg",
+            "/images/product-3-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p3-c1",
+          "size": "S",
+          "stock": 10
+        },
+        {
+          "colorId": "p3-c1",
+          "size": "M",
+          "stock": 12
+        },
+        {
+          "colorId": "p3-c1",
+          "size": "L",
+          "stock": 14
+        },
+        {
+          "colorId": "p3-c2",
+          "size": "S",
+          "stock": 15
+        },
+        {
+          "colorId": "p3-c2",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "colorId": "p3-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Aviator Gold",
+          "paragraphs": [
+            "Aviator Gold dùng dáng giọt nước và chi tiết cầu ngang trong hình minh họa. Vàng champagne làm nổi bật bố cục thanh thoát của mẫu kính."
+          ],
+          "image": "/images/product-3-color-1-angle.svg",
+          "imageAlt": "Aviator Gold, góc nghiêng màu Vàng champagne — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Aviator Gold",
+          "paragraphs": [
+            "Sơ mi trắng hoặc áo khoác màu cát giúp tổng thể sáng và thoáng. Phiên bản bạc phù hợp với những bản phối thiên về tông lạnh."
+          ],
+          "image": "/images/product-3-color-2-detail.svg",
+          "imageAlt": "Aviator Gold, chi tiết màu Bạc nhạt — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Urban Olive",
+      "price": 490000,
+      "image": "/images/product-4-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Dáng chữ nhật tông olive dành cho những bản phối thành thị.",
+      "sku": "SG-004",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p4-c1",
+          "name": "Olive",
+          "hex": "#74784D",
+          "images": [
+            "/images/product-4-color-1-front.svg",
+            "/images/product-4-color-1-angle.svg",
+            "/images/product-4-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p4-c2",
+          "name": "Xanh rêu",
+          "hex": "#4F6352",
+          "images": [
+            "/images/product-4-color-2-front.svg",
+            "/images/product-4-color-2-angle.svg",
+            "/images/product-4-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p4-c1",
+          "size": "S",
+          "stock": 13
+        },
+        {
+          "colorId": "p4-c1",
+          "size": "M",
+          "stock": 15
+        },
+        {
+          "colorId": "p4-c1",
+          "size": "L",
+          "stock": 2
+        },
+        {
+          "colorId": "p4-c2",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "colorId": "p4-c2",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "colorId": "p4-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Urban Olive",
+          "paragraphs": [
+            "Urban Olive kết hợp đường viền dứt khoát với sắc lá trầm. Phom gọng trở thành điểm màu vừa phải trong bộ trang phục."
+          ],
+          "image": "/images/product-4-color-1-angle.svg",
+          "imageAlt": "Urban Olive, góc nghiêng màu Olive — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Urban Olive",
+          "paragraphs": [
+            "Áo khoác kaki và denim sáng màu là gợi ý phù hợp. Chọn xanh rêu cho sắc độ trầm hoặc olive để thêm chút ấm áp."
+          ],
+          "image": "/images/product-4-color-2-detail.svg",
+          "imageAlt": "Urban Olive, chi tiết màu Xanh rêu — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Round Noir",
+      "price": 420000,
+      "image": "/images/product-5-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Dáng tròn màu trầm cho những trang phục mang hơi hướng nghệ thuật.",
+      "sku": "SG-005",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p5-c1",
+          "name": "Đen mực",
+          "hex": "#28292C",
+          "images": [
+            "/images/product-5-color-1-front.svg",
+            "/images/product-5-color-1-angle.svg",
+            "/images/product-5-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p5-c2",
+          "name": "Nâu espresso",
+          "hex": "#4C3830",
+          "images": [
+            "/images/product-5-color-2-front.svg",
+            "/images/product-5-color-2-angle.svg",
+            "/images/product-5-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p5-c1",
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "colorId": "p5-c1",
+          "size": "M",
+          "stock": 3
+        },
+        {
+          "colorId": "p5-c1",
+          "size": "L",
+          "stock": 5
+        },
+        {
+          "colorId": "p5-c2",
+          "size": "S",
+          "stock": 6
+        },
+        {
+          "colorId": "p5-c2",
+          "size": "M",
+          "stock": 8
+        },
+        {
+          "colorId": "p5-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Round Noir",
+          "paragraphs": [
+            "Round Noir giữ đường viền tròn rõ nét và bảng màu tiết chế. Dáng mềm cùng sắc tối tạo điểm nhấn cho trang phục tối giản."
+          ],
+          "image": "/images/product-5-color-1-angle.svg",
+          "imageAlt": "Round Noir, góc nghiêng màu Đen mực — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Round Noir",
+          "paragraphs": [
+            "Thử cùng áo cổ lọ, sơ mi kẻ hoặc cardigan. Nâu espresso đem lại một thay đổi ấm áp bên cạnh đen mực."
+          ],
+          "image": "/images/product-5-color-2-detail.svg",
+          "imageAlt": "Round Noir, chi tiết màu Nâu espresso — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Everyday Black",
+      "price": 350000,
+      "image": "/images/product-6-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Một dáng chữ nhật đơn giản cho bộ phụ kiện hằng ngày.",
+      "sku": "SG-006",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p6-c1",
+          "name": "Đen cơ bản",
+          "hex": "#222326",
+          "images": [
+            "/images/product-6-color-1-front.svg",
+            "/images/product-6-color-1-angle.svg",
+            "/images/product-6-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p6-c2",
+          "name": "Xám khói",
+          "hex": "#6A6B6D",
+          "images": [
+            "/images/product-6-color-2-front.svg",
+            "/images/product-6-color-2-angle.svg",
+            "/images/product-6-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p6-c1",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "colorId": "p6-c1",
+          "size": "M",
+          "stock": 6
+        },
+        {
+          "colorId": "p6-c1",
+          "size": "L",
+          "stock": 8
+        },
+        {
+          "colorId": "p6-c2",
+          "size": "S",
+          "stock": 9
+        },
+        {
+          "colorId": "p6-c2",
+          "size": "M",
+          "stock": 11
+        },
+        {
+          "colorId": "p6-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Everyday Black",
+          "paragraphs": [
+            "Everyday Black tập trung vào hình khối quen thuộc và viền gọng đều. Hai tông trung tính giúp bạn dễ thử nhiều cách kết hợp."
+          ],
+          "image": "/images/product-6-color-1-angle.svg",
+          "imageAlt": "Everyday Black, góc nghiêng màu Đen cơ bản — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Everyday Black",
+          "paragraphs": [
+            "Từ áo polo đến áo thun, mẫu kính đi cùng nhiều trang phục thường ngày. Xám khói mang một sắc độ mềm hơn cho bản phối."
+          ],
+          "image": "/images/product-6-color-2-detail.svg",
+          "imageAlt": "Everyday Black, chi tiết màu Xám khói — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Vintage Amber",
+      "price": 460000,
+      "image": "/images/product-7-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Sắc hổ phách trên phom vuông mang một chút hoài niệm.",
+      "sku": "SG-007",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p7-c1",
+          "name": "Hổ phách",
+          "hex": "#AB7038",
+          "images": [
+            "/images/product-7-color-1-front.svg",
+            "/images/product-7-color-1-angle.svg",
+            "/images/product-7-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p7-c2",
+          "name": "Nâu gỗ",
+          "hex": "#684B36",
+          "images": [
+            "/images/product-7-color-2-front.svg",
+            "/images/product-7-color-2-angle.svg",
+            "/images/product-7-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p7-c1",
+          "size": "S",
+          "stock": 7
+        },
+        {
+          "colorId": "p7-c1",
+          "size": "M",
+          "stock": 9
+        },
+        {
+          "colorId": "p7-c1",
+          "size": "L",
+          "stock": 11
+        },
+        {
+          "colorId": "p7-c2",
+          "size": "S",
+          "stock": 12
+        },
+        {
+          "colorId": "p7-c2",
+          "size": "M",
+          "stock": 14
+        },
+        {
+          "colorId": "p7-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Vintage Amber",
+          "paragraphs": [
+            "Vintage Amber lấy cảm hứng từ bảng màu ảnh phim. Đường nét vuông gọn nhường chỗ cho sắc hổ phách trở thành điểm nhấn chính."
+          ],
+          "image": "/images/product-7-color-1-angle.svg",
+          "imageAlt": "Vintage Amber, góc nghiêng màu Hổ phách — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Vintage Amber",
+          "paragraphs": [
+            "Áo màu ngà, denim đậm và khăn họa tiết nhỏ là những gợi ý kết hợp. Nâu gỗ giữ tinh thần cổ điển ở một sắc độ đằm hơn."
+          ],
+          "image": "/images/product-7-color-2-detail.svg",
+          "imageAlt": "Vintage Amber, chi tiết màu Nâu gỗ — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Pilot Sunset",
+      "price": 650000,
+      "image": "/images/product-8-color-1-front.svg",
+      "categoryId": 3,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": true,
+      "shortDescription": "Dáng phi công sắc đồng gợi không khí chiều cuối tuần.",
+      "sku": "SG-008",
+      "frameShape": "aviator",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p8-c1",
+          "name": "Đồng hoàng hôn",
+          "hex": "#A46E4D",
+          "images": [
+            "/images/product-8-color-1-front.svg",
+            "/images/product-8-color-1-angle.svg",
+            "/images/product-8-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p8-c2",
+          "name": "Nâu đỏ",
+          "hex": "#795044",
+          "images": [
+            "/images/product-8-color-2-front.svg",
+            "/images/product-8-color-2-angle.svg",
+            "/images/product-8-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p8-c1",
+          "size": "S",
+          "stock": 10
+        },
+        {
+          "colorId": "p8-c1",
+          "size": "M",
+          "stock": 12
+        },
+        {
+          "colorId": "p8-c1",
+          "size": "L",
+          "stock": 14
+        },
+        {
+          "colorId": "p8-c2",
+          "size": "S",
+          "stock": 15
+        },
+        {
+          "colorId": "p8-c2",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "colorId": "p8-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Pilot Sunset",
+          "paragraphs": [
+            "Pilot Sunset diễn giải phom giọt nước bằng màu lấy cảm hứng từ ánh chiều. Cầu ngang tạo nên nét nhận diện rõ trong bộ ảnh minh họa."
+          ],
+          "image": "/images/product-8-color-1-angle.svg",
+          "imageAlt": "Pilot Sunset, góc nghiêng màu Đồng hoàng hôn — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Pilot Sunset",
+          "paragraphs": [
+            "Áo khoác denim và sơ mi màu đất phù hợp với Pilot Sunset. Đổi sang nâu đỏ khi bạn muốn bảng màu trầm hơn."
+          ],
+          "image": "/images/product-8-color-2-detail.svg",
+          "imageAlt": "Pilot Sunset, chi tiết màu Nâu đỏ — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Weekend Green",
+      "price": 410000,
+      "image": "/images/product-9-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": true,
+      "shortDescription": "Bảng màu xanh thư giãn cho những buổi cà phê cuối tuần.",
+      "sku": "SG-009",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p9-c1",
+          "name": "Xanh lá",
+          "hex": "#648064",
+          "images": [
+            "/images/product-9-color-1-front.svg",
+            "/images/product-9-color-1-angle.svg",
+            "/images/product-9-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p9-c2",
+          "name": "Xanh thông",
+          "hex": "#345A4C",
+          "images": [
+            "/images/product-9-color-2-front.svg",
+            "/images/product-9-color-2-angle.svg",
+            "/images/product-9-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p9-c1",
+          "size": "S",
+          "stock": 13
+        },
+        {
+          "colorId": "p9-c1",
+          "size": "M",
+          "stock": 15
+        },
+        {
+          "colorId": "p9-c1",
+          "size": "L",
+          "stock": 2
+        },
+        {
+          "colorId": "p9-c2",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "colorId": "p9-c2",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "colorId": "p9-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Weekend Green",
+          "paragraphs": [
+            "Weekend Green giữ phom chữ nhật cùng hai sắc xanh khác nhau. Mẫu kính tạo một điểm màu vừa phải trong trang phục đơn giản."
+          ],
+          "image": "/images/product-9-color-1-angle.svg",
+          "imageAlt": "Weekend Green, góc nghiêng màu Xanh lá — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Weekend Green",
+          "paragraphs": [
+            "Áo trắng, quần be và mũ vải là một bản phối dễ bắt đầu. Xanh thông hướng đến tổng thể sâu và dịu hơn xanh lá."
+          ],
+          "image": "/images/product-9-color-2-detail.svg",
+          "imageAlt": "Weekend Green, chi tiết màu Xanh thông — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Minimal Round",
+      "price": 380000,
+      "image": "/images/product-10-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Đường tròn giản dị cho một phong cách tiết chế.",
+      "sku": "SG-010",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p10-c1",
+          "name": "Xám sương",
+          "hex": "#858B8A",
+          "images": [
+            "/images/product-10-color-1-front.svg",
+            "/images/product-10-color-1-angle.svg",
+            "/images/product-10-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p10-c2",
+          "name": "Nâu nhạt",
+          "hex": "#9A806A",
+          "images": [
+            "/images/product-10-color-2-front.svg",
+            "/images/product-10-color-2-angle.svg",
+            "/images/product-10-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p10-c1",
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "colorId": "p10-c1",
+          "size": "M",
+          "stock": 3
+        },
+        {
+          "colorId": "p10-c1",
+          "size": "L",
+          "stock": 5
+        },
+        {
+          "colorId": "p10-c2",
+          "size": "S",
+          "stock": 6
+        },
+        {
+          "colorId": "p10-c2",
+          "size": "M",
+          "stock": 8
+        },
+        {
+          "colorId": "p10-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Minimal Round",
+          "paragraphs": [
+            "Minimal Round lược bớt chi tiết trang trí để tập trung vào dáng tròn cân đối. Xám sương và nâu nhạt giữ bảng màu nhẹ nhàng."
+          ],
+          "image": "/images/product-10-color-1-angle.svg",
+          "imageAlt": "Minimal Round, góc nghiêng màu Xám sương — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Minimal Round",
+          "paragraphs": [
+            "Áo một màu và phụ kiện nhỏ giúp giữ nhịp điệu tối giản. Chọn màu gọng theo sắc độ gần với những món đồ bạn thường mặc."
+          ],
+          "image": "/images/product-10-color-2-detail.svg",
+          "imageAlt": "Minimal Round, chi tiết màu Nâu nhạt — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Metro Tortoise",
+      "price": 520000,
+      "image": "/images/product-11-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Dáng vuông tông nâu cho những bản phối đi làm cổ điển.",
+      "sku": "SG-011",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p11-c1",
+          "name": "Nâu hạt dẻ",
+          "hex": "#77513B",
+          "images": [
+            "/images/product-11-color-1-front.svg",
+            "/images/product-11-color-1-angle.svg",
+            "/images/product-11-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p11-c2",
+          "name": "Caramel",
+          "hex": "#B1824D",
+          "images": [
+            "/images/product-11-color-2-front.svg",
+            "/images/product-11-color-2-angle.svg",
+            "/images/product-11-color-2-detail.svg"
+          ]
+        },
+        {
+          "id": "p11-c3",
+          "name": "Nâu cacao",
+          "hex": "#554038",
+          "images": [
+            "/images/product-11-color-3-front.svg",
+            "/images/product-11-color-3-angle.svg",
+            "/images/product-11-color-3-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p11-c1",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "colorId": "p11-c1",
+          "size": "M",
+          "stock": 6
+        },
+        {
+          "colorId": "p11-c1",
+          "size": "L",
+          "stock": 8
+        },
+        {
+          "colorId": "p11-c2",
+          "size": "S",
+          "stock": 9
+        },
+        {
+          "colorId": "p11-c2",
+          "size": "M",
+          "stock": 11
+        },
+        {
+          "colorId": "p11-c2",
+          "size": "L",
+          "stock": 13
+        },
+        {
+          "colorId": "p11-c3",
+          "size": "S",
+          "stock": 14
+        },
+        {
+          "colorId": "p11-c3",
+          "size": "M",
+          "stock": 1
+        },
+        {
+          "colorId": "p11-c3",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Metro Tortoise",
+          "paragraphs": [
+            "Metro Tortoise khai thác sắc nâu ấm và tỷ lệ gọng vuông rõ ràng. Hình minh họa dùng màu đặc, không mô phỏng vân chất liệu thực tế."
+          ],
+          "image": "/images/product-11-color-1-angle.svg",
+          "imageAlt": "Metro Tortoise, góc nghiêng màu Nâu hạt dẻ — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Metro Tortoise",
+          "paragraphs": [
+            "Sơ mi xanh nhạt hoặc áo khoác than giúp tông nâu nổi bật. Ba màu mang những nhịp sáng tối khác nhau cho cùng một phom."
+          ],
+          "image": "/images/product-11-color-2-detail.svg",
+          "imageAlt": "Metro Tortoise, chi tiết màu Caramel — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Coast Sand",
+      "price": 430000,
+      "image": "/images/product-12-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Tông cát sáng lấy cảm hứng từ những ngày ven biển.",
+      "sku": "SG-012",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p12-c1",
+          "name": "Be cát",
+          "hex": "#BBA788",
+          "images": [
+            "/images/product-12-color-1-front.svg",
+            "/images/product-12-color-1-angle.svg",
+            "/images/product-12-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p12-c2",
+          "name": "Cát vàng",
+          "hex": "#AE9369",
+          "images": [
+            "/images/product-12-color-2-front.svg",
+            "/images/product-12-color-2-angle.svg",
+            "/images/product-12-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p12-c1",
+          "size": "S",
+          "stock": 7
+        },
+        {
+          "colorId": "p12-c1",
+          "size": "M",
+          "stock": 9
+        },
+        {
+          "colorId": "p12-c1",
+          "size": "L",
+          "stock": 11
+        },
+        {
+          "colorId": "p12-c2",
+          "size": "S",
+          "stock": 12
+        },
+        {
+          "colorId": "p12-c2",
+          "size": "M",
+          "stock": 14
+        },
+        {
+          "colorId": "p12-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Coast Sand",
+          "paragraphs": [
+            "Coast Sand kết hợp sắc be và nâu cát với đường viền chữ nhật rõ. Thiết kế giữ được điểm nhấn trên nền trang phục sáng."
+          ],
+          "image": "/images/product-12-color-1-angle.svg",
+          "imageAlt": "Coast Sand, góc nghiêng màu Be cát — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Coast Sand",
+          "paragraphs": [
+            "Áo sọc xanh trắng hoặc quần short kem đi cùng tinh thần của Coast Sand. Cát vàng thêm độ ấm cho một bản phối nghỉ dưỡng."
+          ],
+          "image": "/images/product-12-color-2-detail.svg",
+          "imageAlt": "Coast Sand, chi tiết màu Cát vàng — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Dusk Crystal",
+      "price": 470000,
+      "image": "/images/product-13-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Sắc xám tím gợi chạng vạng trên một phom kính hiện đại.",
+      "sku": "SG-013",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p13-c1",
+          "name": "Tím khói",
+          "hex": "#80758B",
+          "images": [
+            "/images/product-13-color-1-front.svg",
+            "/images/product-13-color-1-angle.svg",
+            "/images/product-13-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p13-c2",
+          "name": "Xám pha lê",
+          "hex": "#949DAB",
+          "images": [
+            "/images/product-13-color-2-front.svg",
+            "/images/product-13-color-2-angle.svg",
+            "/images/product-13-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p13-c1",
+          "size": "S",
+          "stock": 10
+        },
+        {
+          "colorId": "p13-c1",
+          "size": "M",
+          "stock": 12
+        },
+        {
+          "colorId": "p13-c1",
+          "size": "L",
+          "stock": 14
+        },
+        {
+          "colorId": "p13-c2",
+          "size": "S",
+          "stock": 15
+        },
+        {
+          "colorId": "p13-c2",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "colorId": "p13-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Dusk Crystal",
+          "paragraphs": [
+            "Dusk Crystal tạo nét riêng bằng xám pha tím và xanh lạnh. Tên bộ sưu tập gợi cảm hứng màu sắc, không phải thông tin vật liệu."
+          ],
+          "image": "/images/product-13-color-1-angle.svg",
+          "imageAlt": "Dusk Crystal, góc nghiêng màu Tím khói — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Dusk Crystal",
+          "paragraphs": [
+            "Áo xám nhạt hoặc xanh bụi nối tiếp tinh thần dịu màu. Tím khói là một điểm bắt đầu thú vị khi bạn muốn tổng thể có chiều sâu."
+          ],
+          "image": "/images/product-13-color-2-detail.svg",
+          "imageAlt": "Dusk Crystal, chi tiết màu Xám pha lê — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Avenue Slate",
+      "price": 550000,
+      "image": "/images/product-14-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Bảng màu đá phiến cho những trang phục có đường cắt gọn.",
+      "sku": "SG-014",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p14-c1",
+          "name": "Đá phiến",
+          "hex": "#4C5963",
+          "images": [
+            "/images/product-14-color-1-front.svg",
+            "/images/product-14-color-1-angle.svg",
+            "/images/product-14-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p14-c2",
+          "name": "Xám thép",
+          "hex": "#7A858D",
+          "images": [
+            "/images/product-14-color-2-front.svg",
+            "/images/product-14-color-2-angle.svg",
+            "/images/product-14-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p14-c1",
+          "size": "S",
+          "stock": 13
+        },
+        {
+          "colorId": "p14-c1",
+          "size": "M",
+          "stock": 15
+        },
+        {
+          "colorId": "p14-c1",
+          "size": "L",
+          "stock": 2
+        },
+        {
+          "colorId": "p14-c2",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "colorId": "p14-c2",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "colorId": "p14-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Avenue Slate",
+          "paragraphs": [
+            "Avenue Slate mang dáng chữ nhật với hai sắc xám lạnh. Bố cục thiết kế hướng đến sự mạch lạc của các trang phục đơn giản."
+          ],
+          "image": "/images/product-14-color-1-angle.svg",
+          "imageAlt": "Avenue Slate, góc nghiêng màu Đá phiến — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Avenue Slate",
+          "paragraphs": [
+            "Áo navy và sơ mi trắng là những gợi ý phối cùng. Đá phiến tạo điểm tối, trong khi xám thép làm tổng thể sáng hơn."
+          ],
+          "image": "/images/product-14-color-2-detail.svg",
+          "imageAlt": "Avenue Slate, chi tiết màu Xám thép — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Heritage Walnut",
+      "price": 560000,
+      "image": "/images/product-15-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "shortDescription": "Bảng màu óc chó trầm ấm gợi phong cách truyền thống.",
+      "sku": "SG-015",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p15-c1",
+          "name": "Nâu óc chó",
+          "hex": "#5D4438",
+          "images": [
+            "/images/product-15-color-1-front.svg",
+            "/images/product-15-color-1-angle.svg",
+            "/images/product-15-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p15-c2",
+          "name": "Nâu quế",
+          "hex": "#93694B",
+          "images": [
+            "/images/product-15-color-2-front.svg",
+            "/images/product-15-color-2-angle.svg",
+            "/images/product-15-color-2-detail.svg"
+          ]
+        },
+        {
+          "id": "p15-c3",
+          "name": "Nâu đất",
+          "hex": "#796052",
+          "images": [
+            "/images/product-15-color-3-front.svg",
+            "/images/product-15-color-3-angle.svg",
+            "/images/product-15-color-3-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p15-c1",
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "colorId": "p15-c1",
+          "size": "M",
+          "stock": 3
+        },
+        {
+          "colorId": "p15-c1",
+          "size": "L",
+          "stock": 5
+        },
+        {
+          "colorId": "p15-c2",
+          "size": "S",
+          "stock": 6
+        },
+        {
+          "colorId": "p15-c2",
+          "size": "M",
+          "stock": 8
+        },
+        {
+          "colorId": "p15-c2",
+          "size": "L",
+          "stock": 10
+        },
+        {
+          "colorId": "p15-c3",
+          "size": "S",
+          "stock": 11
+        },
+        {
+          "colorId": "p15-c3",
+          "size": "M",
+          "stock": 13
+        },
+        {
+          "colorId": "p15-c3",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Heritage Walnut",
+          "paragraphs": [
+            "Heritage Walnut lấy sắc nâu làm trung tâm và giữ viền gọng có trật tự. Ba màu giúp bạn thử những sắc độ gần nhau trên cùng phom vuông."
+          ],
+          "image": "/images/product-15-color-1-angle.svg",
+          "imageAlt": "Heritage Walnut, góc nghiêng màu Nâu óc chó — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Heritage Walnut",
+          "paragraphs": [
+            "Áo len mỏng và sơ mi ngà phù hợp với tông óc chó. Chọn nâu quế để tăng cảm giác ấm, hoặc nâu đất cho một sắc độ dịu hơn."
+          ],
+          "image": "/images/product-15-color-2-detail.svg",
+          "imageAlt": "Heritage Walnut, chi tiết màu Nâu quế — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Riviera Cream",
+      "price": 480000,
+      "image": "/images/product-16-color-1-front.svg",
+      "categoryId": 1,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Gọng màu kem cho những bản phối nghỉ dưỡng sáng màu.",
+      "sku": "SG-016",
+      "frameShape": "rectangle",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p16-c1",
+          "name": "Kem ngà",
+          "hex": "#D8CEB8",
+          "images": [
+            "/images/product-16-color-1-front.svg",
+            "/images/product-16-color-1-angle.svg",
+            "/images/product-16-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p16-c2",
+          "name": "Be đào",
+          "hex": "#C8AC97",
+          "images": [
+            "/images/product-16-color-2-front.svg",
+            "/images/product-16-color-2-angle.svg",
+            "/images/product-16-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p16-c1",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "colorId": "p16-c1",
+          "size": "M",
+          "stock": 6
+        },
+        {
+          "colorId": "p16-c1",
+          "size": "L",
+          "stock": 8
+        },
+        {
+          "colorId": "p16-c2",
+          "size": "S",
+          "stock": 9
+        },
+        {
+          "colorId": "p16-c2",
+          "size": "M",
+          "stock": 11
+        },
+        {
+          "colorId": "p16-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Riviera Cream",
+          "paragraphs": [
+            "Riviera Cream nhấn vào đường viền vuông trên bảng màu dịu. Kem ngà và be đào là hai cách diễn giải nhẹ nhàng của cùng thiết kế."
+          ],
+          "image": "/images/product-16-color-1-angle.svg",
+          "imageAlt": "Riviera Cream, góc nghiêng màu Kem ngà — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Riviera Cream",
+          "paragraphs": [
+            "Áo linen xanh nhạt hoặc trang phục trắng nhiều lớp gợi cảm giác thư thả. Một chiếc khăn nhỏ có thể nối tiếp màu gọng của Riviera Cream."
+          ],
+          "image": "/images/product-16-color-2-detail.svg",
+          "imageAlt": "Riviera Cream, chi tiết màu Be đào — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Willow Moss",
+      "price": 440000,
+      "image": "/images/product-17-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": true,
+      "shortDescription": "Dáng tròn xanh rêu gợi khoảng nghỉ giữa ngày nhiều chuyển động.",
+      "sku": "SG-017",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p17-c1",
+          "name": "Xanh rêu dịu",
+          "hex": "#64735B",
+          "images": [
+            "/images/product-17-color-1-front.svg",
+            "/images/product-17-color-1-angle.svg",
+            "/images/product-17-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p17-c2",
+          "name": "Xanh xô thơm",
+          "hex": "#91A08B",
+          "images": [
+            "/images/product-17-color-2-front.svg",
+            "/images/product-17-color-2-angle.svg",
+            "/images/product-17-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p17-c1",
+          "size": "S",
+          "stock": 7
+        },
+        {
+          "colorId": "p17-c1",
+          "size": "M",
+          "stock": 9
+        },
+        {
+          "colorId": "p17-c1",
+          "size": "L",
+          "stock": 11
+        },
+        {
+          "colorId": "p17-c2",
+          "size": "S",
+          "stock": 12
+        },
+        {
+          "colorId": "p17-c2",
+          "size": "M",
+          "stock": 14
+        },
+        {
+          "colorId": "p17-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Willow Moss",
+          "paragraphs": [
+            "Willow Moss kết hợp đường tròn mềm cùng sắc xanh cây lá. Tỷ lệ gọng đều để bảng màu trở thành nét nhận diện chính."
+          ],
+          "image": "/images/product-17-color-1-angle.svg",
+          "imageAlt": "Willow Moss, góc nghiêng màu Xanh rêu dịu — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Willow Moss",
+          "paragraphs": [
+            "Áo màu đất và quần nâu nhạt đi cùng tinh thần của mẫu kính. Xanh xô thơm là lựa chọn cho một bản phối sáng hơn xanh rêu."
+          ],
+          "image": "/images/product-17-color-2-detail.svg",
+          "imageAlt": "Willow Moss, chi tiết màu Xanh xô thơm — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Halo Rose",
+      "price": 460000,
+      "image": "/images/product-18-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Dáng tròn hồng đất tạo một điểm màu mềm mại.",
+      "sku": "SG-018",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p18-c1",
+          "name": "Hồng đất",
+          "hex": "#BA8F89",
+          "images": [
+            "/images/product-18-color-1-front.svg",
+            "/images/product-18-color-1-angle.svg",
+            "/images/product-18-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p18-c2",
+          "name": "Hoa khô",
+          "hex": "#9C747C",
+          "images": [
+            "/images/product-18-color-2-front.svg",
+            "/images/product-18-color-2-angle.svg",
+            "/images/product-18-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p18-c1",
+          "size": "S",
+          "stock": 10
+        },
+        {
+          "colorId": "p18-c1",
+          "size": "M",
+          "stock": 12
+        },
+        {
+          "colorId": "p18-c1",
+          "size": "L",
+          "stock": 14
+        },
+        {
+          "colorId": "p18-c2",
+          "size": "S",
+          "stock": 15
+        },
+        {
+          "colorId": "p18-c2",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "colorId": "p18-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Halo Rose",
+          "paragraphs": [
+            "Halo Rose sử dụng đường viền tròn trên bảng màu hồng tiết chế. Hồng đất và hoa khô đem đến hai sắc độ cho tủ đồ hằng ngày."
+          ],
+          "image": "/images/product-18-color-1-angle.svg",
+          "imageAlt": "Halo Rose, góc nghiêng màu Hồng đất — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Halo Rose",
+          "paragraphs": [
+            "Thử cùng áo trắng hoặc cardigan be để màu gọng hiện lên tự nhiên. Sơ mi xanh nhạt cũng là một lựa chọn hài hòa với Halo Rose."
+          ],
+          "image": "/images/product-18-color-2-detail.svg",
+          "imageAlt": "Halo Rose, chi tiết màu Hoa khô — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Moonstone Clear",
+      "price": 510000,
+      "image": "/images/product-19-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Xám sáng và xanh sương trên một phom tròn cân đối.",
+      "sku": "SG-019",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p19-c1",
+          "name": "Xám ngọc",
+          "hex": "#ADB5B9",
+          "images": [
+            "/images/product-19-color-1-front.svg",
+            "/images/product-19-color-1-angle.svg",
+            "/images/product-19-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p19-c2",
+          "name": "Xanh sương",
+          "hex": "#A0B8B8",
+          "images": [
+            "/images/product-19-color-2-front.svg",
+            "/images/product-19-color-2-angle.svg",
+            "/images/product-19-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p19-c1",
+          "size": "S",
+          "stock": 13
+        },
+        {
+          "colorId": "p19-c1",
+          "size": "M",
+          "stock": 15
+        },
+        {
+          "colorId": "p19-c1",
+          "size": "L",
+          "stock": 2
+        },
+        {
+          "colorId": "p19-c2",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "colorId": "p19-c2",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "colorId": "p19-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Moonstone Clear",
+          "paragraphs": [
+            "Moonstone Clear khai thác bảng màu lạnh và nhạt. Bộ ảnh minh họa màu đặc, không thể hiện độ trong hay cấu tạo thực tế của gọng."
+          ],
+          "image": "/images/product-19-color-1-angle.svg",
+          "imageAlt": "Moonstone Clear, góc nghiêng màu Xám ngọc — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Moonstone Clear",
+          "paragraphs": [
+            "Trang phục trắng hoặc xanh bạc hà nối tiếp cảm hứng trong trẻo. Đổi giữa xám ngọc và xanh sương để thử sắc độ gần nhau."
+          ],
+          "image": "/images/product-19-color-2-detail.svg",
+          "imageAlt": "Moonstone Clear, chi tiết màu Xanh sương — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Studio Cocoa",
+      "price": 490000,
+      "image": "/images/product-20-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Dáng tròn cacao cho những góc gặp gỡ và làm việc sáng tạo.",
+      "sku": "SG-020",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p20-c1",
+          "name": "Cacao",
+          "hex": "#62483D",
+          "images": [
+            "/images/product-20-color-1-front.svg",
+            "/images/product-20-color-1-angle.svg",
+            "/images/product-20-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p20-c2",
+          "name": "Nâu sữa",
+          "hex": "#A38A75",
+          "images": [
+            "/images/product-20-color-2-front.svg",
+            "/images/product-20-color-2-angle.svg",
+            "/images/product-20-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p20-c1",
+          "size": "S",
+          "stock": 1
+        },
+        {
+          "colorId": "p20-c1",
+          "size": "M",
+          "stock": 3
+        },
+        {
+          "colorId": "p20-c1",
+          "size": "L",
+          "stock": 5
+        },
+        {
+          "colorId": "p20-c2",
+          "size": "S",
+          "stock": 6
+        },
+        {
+          "colorId": "p20-c2",
+          "size": "M",
+          "stock": 8
+        },
+        {
+          "colorId": "p20-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Studio Cocoa",
+          "paragraphs": [
+            "Studio Cocoa đưa sắc nâu đậm vào một đường viền tròn. Hai tông nâu dễ đặt cạnh các màu trung tính trong trang phục."
+          ],
+          "image": "/images/product-20-color-1-angle.svg",
+          "imageAlt": "Studio Cocoa, góc nghiêng màu Cacao — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Studio Cocoa",
+          "paragraphs": [
+            "Sơ mi kẻ nhỏ và cardigan xám tạo tổng thể có chiều sâu. Nâu sữa là phiên bản sáng hơn cho cùng tinh thần ấm áp."
+          ],
+          "image": "/images/product-20-color-2-detail.svg",
+          "imageAlt": "Studio Cocoa, chi tiết màu Nâu sữa — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Orbit Silver",
+      "price": 570000,
+      "image": "/images/product-21-color-1-front.svg",
+      "categoryId": 2,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "shortDescription": "Phom tròn sắc bạc cho một điểm nhấn hiện đại.",
+      "sku": "SG-021",
+      "frameShape": "round",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p21-c1",
+          "name": "Bạc",
+          "hex": "#ABB1B6",
+          "images": [
+            "/images/product-21-color-1-front.svg",
+            "/images/product-21-color-1-angle.svg",
+            "/images/product-21-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p21-c2",
+          "name": "Xám titan",
+          "hex": "#737C83",
+          "images": [
+            "/images/product-21-color-2-front.svg",
+            "/images/product-21-color-2-angle.svg",
+            "/images/product-21-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p21-c1",
+          "size": "S",
+          "stock": 4
+        },
+        {
+          "colorId": "p21-c1",
+          "size": "M",
+          "stock": 6
+        },
+        {
+          "colorId": "p21-c1",
+          "size": "L",
+          "stock": 8
+        },
+        {
+          "colorId": "p21-c2",
+          "size": "S",
+          "stock": 9
+        },
+        {
+          "colorId": "p21-c2",
+          "size": "M",
+          "stock": 11
+        },
+        {
+          "colorId": "p21-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Orbit Silver",
+          "paragraphs": [
+            "Orbit Silver đặt đường tròn ở trung tâm và dùng các sắc xám làm cảm hứng. Hình SVG minh họa màu sắc, không thể hiện vật liệu thực tế."
+          ],
+          "image": "/images/product-21-color-1-angle.svg",
+          "imageAlt": "Orbit Silver, góc nghiêng màu Bạc — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Orbit Silver",
+          "paragraphs": [
+            "Sơ mi xanh và áo thun màu than là những lựa chọn phối cùng. Xám titan mang một sắc độ trầm hơn khi bạn muốn tiết chế điểm nhấn."
+          ],
+          "image": "/images/product-21-color-2-detail.svg",
+          "imageAlt": "Orbit Silver, chi tiết màu Xám titan — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Horizon Bronze",
+      "price": 620000,
+      "image": "/images/product-22-color-1-front.svg",
+      "categoryId": 3,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": true,
+      "shortDescription": "Dáng phi công màu đồng gợi đường chân trời rộng mở.",
+      "sku": "SG-022",
+      "frameShape": "aviator",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p22-c1",
+          "name": "Đồng",
+          "hex": "#A17D52",
+          "images": [
+            "/images/product-22-color-1-front.svg",
+            "/images/product-22-color-1-angle.svg",
+            "/images/product-22-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p22-c2",
+          "name": "Nâu đồng",
+          "hex": "#806147",
+          "images": [
+            "/images/product-22-color-2-front.svg",
+            "/images/product-22-color-2-angle.svg",
+            "/images/product-22-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p22-c1",
+          "size": "S",
+          "stock": 7
+        },
+        {
+          "colorId": "p22-c1",
+          "size": "M",
+          "stock": 9
+        },
+        {
+          "colorId": "p22-c1",
+          "size": "L",
+          "stock": 11
+        },
+        {
+          "colorId": "p22-c2",
+          "size": "S",
+          "stock": 12
+        },
+        {
+          "colorId": "p22-c2",
+          "size": "M",
+          "stock": 14
+        },
+        {
+          "colorId": "p22-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Horizon Bronze",
+          "paragraphs": [
+            "Horizon Bronze giữ phom giọt nước và cầu ngang trong bản minh họa. Màu đồng và nâu đồng tạo tổng thể ấm, rõ hình khối."
+          ],
+          "image": "/images/product-22-color-1-angle.svg",
+          "imageAlt": "Horizon Bronze, góc nghiêng màu Đồng — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Horizon Bronze",
+          "paragraphs": [
+            "Áo khoác cát hoặc sơ mi denim là gợi ý để bắt đầu phối đồ. Chọn nâu đồng khi muốn điểm nhấn sâu hơn trên trang phục."
+          ],
+          "image": "/images/product-22-color-2-detail.svg",
+          "imageAlt": "Horizon Bronze, chi tiết màu Nâu đồng — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Aero Smoke",
+      "price": 680000,
+      "image": "/images/product-23-color-1-front.svg",
+      "categoryId": 3,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "shortDescription": "Tông khói lạnh trên dáng phi công có đường nét rõ ràng.",
+      "sku": "SG-023",
+      "frameShape": "aviator",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p23-c1",
+          "name": "Xám khói lạnh",
+          "hex": "#6D7880",
+          "images": [
+            "/images/product-23-color-1-front.svg",
+            "/images/product-23-color-1-angle.svg",
+            "/images/product-23-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p23-c2",
+          "name": "Xám chì",
+          "hex": "#414B53",
+          "images": [
+            "/images/product-23-color-2-front.svg",
+            "/images/product-23-color-2-angle.svg",
+            "/images/product-23-color-2-detail.svg"
+          ]
+        },
+        {
+          "id": "p23-c3",
+          "name": "Xanh khói",
+          "hex": "#526F78",
+          "images": [
+            "/images/product-23-color-3-front.svg",
+            "/images/product-23-color-3-angle.svg",
+            "/images/product-23-color-3-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p23-c1",
+          "size": "S",
+          "stock": 10
+        },
+        {
+          "colorId": "p23-c1",
+          "size": "M",
+          "stock": 12
+        },
+        {
+          "colorId": "p23-c1",
+          "size": "L",
+          "stock": 14
+        },
+        {
+          "colorId": "p23-c2",
+          "size": "S",
+          "stock": 15
+        },
+        {
+          "colorId": "p23-c2",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "colorId": "p23-c2",
+          "size": "L",
+          "stock": 4
+        },
+        {
+          "colorId": "p23-c3",
+          "size": "S",
+          "stock": 5
+        },
+        {
+          "colorId": "p23-c3",
+          "size": "M",
+          "stock": 7
+        },
+        {
+          "colorId": "p23-c3",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Aero Smoke",
+          "paragraphs": [
+            "Aero Smoke tạo nét riêng bằng xám và xanh đậm trên phom giọt nước. Ba màu giúp thay đổi sắc độ nhưng giữ nguyên nét nhận diện."
+          ],
+          "image": "/images/product-23-color-1-angle.svg",
+          "imageAlt": "Aero Smoke, góc nghiêng màu Xám khói lạnh — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Aero Smoke",
+          "paragraphs": [
+            "Áo khoác ghi, thun trắng và denim đậm là những gợi ý phù hợp. Xanh khói thêm chút màu, còn xám chì tạo một điểm tối rõ hơn."
+          ],
+          "image": "/images/product-23-color-2-detail.svg",
+          "imageAlt": "Aero Smoke, chi tiết màu Xám chì — minh họa demo."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Voyager Navy",
+      "price": 610000,
+      "image": "/images/product-24-color-1-front.svg",
+      "categoryId": 3,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "shortDescription": "Dáng phi công navy lấy cảm hứng từ những hành trình.",
+      "sku": "SG-024",
+      "frameShape": "aviator",
+      "isDemo": true,
+      "colors": [
+        {
+          "id": "p24-c1",
+          "name": "Navy",
+          "hex": "#303F59",
+          "images": [
+            "/images/product-24-color-1-front.svg",
+            "/images/product-24-color-1-angle.svg",
+            "/images/product-24-color-1-detail.svg"
+          ]
+        },
+        {
+          "id": "p24-c2",
+          "name": "Xanh biển",
+          "hex": "#4B6A83",
+          "images": [
+            "/images/product-24-color-2-front.svg",
+            "/images/product-24-color-2-angle.svg",
+            "/images/product-24-color-2-detail.svg"
+          ]
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "variants": [
+        {
+          "colorId": "p24-c1",
+          "size": "S",
+          "stock": 13
+        },
+        {
+          "colorId": "p24-c1",
+          "size": "M",
+          "stock": 15
+        },
+        {
+          "colorId": "p24-c1",
+          "size": "L",
+          "stock": 2
+        },
+        {
+          "colorId": "p24-c2",
+          "size": "S",
+          "stock": 3
+        },
+        {
+          "colorId": "p24-c2",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "colorId": "p24-c2",
+          "size": "L",
+          "stock": 0
+        }
+      ],
+      "descriptionSections": [
+        {
+          "title": "Thiết kế Voyager Navy",
+          "paragraphs": [
+            "Voyager Navy kết hợp tròng giọt nước với hai sắc xanh đậm. Cầu ngang và màu gọng tạo nhịp thị giác rõ trên trang phục sáng."
+          ],
+          "image": "/images/product-24-color-1-angle.svg",
+          "imageAlt": "Voyager Navy, góc nghiêng màu Navy — minh họa demo."
+        },
+        {
+          "title": "Gợi ý phối cùng Voyager Navy",
+          "paragraphs": [
+            "Phối với áo sọc hoặc sơ mi trắng cùng quần màu cát. Xanh biển mang một lựa chọn sáng hơn bên cạnh navy quen thuộc."
+          ],
+          "image": "/images/product-24-color-2-detail.svg",
+          "imageAlt": "Voyager Navy, chi tiết màu Xanh biển — minh họa demo."
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Square / Rectangle",
+      "slug": "square-rectangle",
+      "description": "Kính vuông và chữ nhật cho trang phục hằng ngày.",
+      "image": "/images/category-1.svg"
+    },
+    {
+      "id": 2,
+      "name": "Round",
+      "slug": "round",
+      "description": "Một điểm nhấn mềm cho bản phối quen thuộc.",
+      "image": "/images/category-2.svg"
+    },
+    {
+      "id": 3,
+      "name": "Aviator / Other",
+      "slug": "aviator-other",
+      "description": "Dáng phi công và những ý tưởng phối đồ rộng mở.",
+      "image": "/images/category-3.svg"
+    }
+  ],
+  "banners": [
+    {
+      "id": 1,
+      "title": "Đường nét thành thị",
+      "subtitle": "Kính vuông và chữ nhật cho trang phục hằng ngày.",
+      "image": "/images/banner-1.svg",
+      "link": "/products?categoryId=1",
+      "order": 1,
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "title": "Nhịp tròn dịu dàng",
+      "subtitle": "Một điểm nhấn mềm cho bản phối quen thuộc.",
+      "image": "/images/banner-2.svg",
+      "link": "/products?categoryId=2",
+      "order": 2,
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "title": "Cảm hứng hành trình",
+      "subtitle": "Dáng phi công và những ý tưởng phối đồ rộng mở.",
+      "image": "/images/banner-3.svg",
+      "link": "/products?categoryId=3",
+      "order": 3,
+      "isActive": true
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "productId": 1,
+      "author": "Minh Anh (demo)",
+      "rating": 5,
+      "comment": "Mình thích dáng vuông đơn giản, dễ phối với áo sơ mi. Phần chọn màu và cỡ khá dễ hiểu.",
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "productId": 2,
+      "author": "Thu Hà (demo)",
+      "rating": 4,
+      "comment": "Tông mật ong hợp với những bộ đồ màu kem. Mình muốn xem thêm gợi ý phối trang phục.",
+      "createdAt": "2026-11-02T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "productId": 3,
+      "author": "Quang Huy (demo)",
+      "rating": 5,
+      "comment": "Màu vàng nhạt là kiểu mình đang tìm cho phom phi công. Tổng thể nhìn gọn và rõ nét.",
+      "createdAt": "2026-11-03T08:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "productId": 4,
+      "author": "Ngọc Linh (demo)",
+      "rating": 4,
+      "comment": "Olive tạo điểm nhấn vừa đủ khi phối cùng áo trắng và quần be. Hai lựa chọn màu đều thú vị.",
+      "createdAt": "2026-11-04T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "productId": 5,
+      "author": "Hoàng Nam (demo)",
+      "rating": 5,
+      "comment": "Dáng tròn hợp phong cách mình thường mặc. Nâu espresso là lựa chọn hay để đổi tông.",
+      "createdAt": "2026-11-05T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "productId": 6,
+      "author": "Bảo Trân (demo)",
+      "rating": 4,
+      "comment": "Một mẫu đơn giản cho trang phục hằng ngày. Thông tin phiên bản được trình bày rõ.",
+      "createdAt": "2026-11-06T08:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "productId": 8,
+      "author": "Đức Anh (demo)",
+      "rating": 5,
+      "comment": "Sắc đồng hợp với áo khoác denim. Dáng phi công tạo điểm nhấn cho bộ đồ cơ bản.",
+      "createdAt": "2026-11-07T08:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "productId": 11,
+      "author": "Phương Thảo (demo)",
+      "rating": 4,
+      "comment": "Có ba sắc nâu để so sánh là điều mình thích. Mình chọn caramel cho trang phục sáng.",
+      "createdAt": "2026-11-08T08:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "productId": 15,
+      "author": "Gia Bảo (demo)",
+      "rating": 5,
+      "comment": "Tông óc chó hài hòa với sơ mi ngà. Gợi ý phối đồ giúp mình hình dung rõ hơn.",
+      "createdAt": "2026-11-09T08:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "productId": 18,
+      "author": "Mai Chi (demo)",
+      "rating": 4,
+      "comment": "Hồng đất nhẹ nhàng khi phối với cardigan be. Mình muốn khám phá thêm các màu dịu.",
+      "createdAt": "2026-11-10T08:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "productId": 22,
+      "author": "Tuấn Kiệt (demo)",
+      "rating": 5,
+      "comment": "Mình thích sự kết hợp của dáng phi công và màu đồng. Nâu đồng cũng là lựa chọn đáng thử.",
+      "createdAt": "2026-11-11T08:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "productId": 24,
+      "author": "Khánh Vy (demo)",
+      "rating": 4,
+      "comment": "Navy đi cùng sơ mi trắng khá hài hòa. Mình thích có thể xem riêng các góc minh họa.",
+      "createdAt": "2026-11-12T08:00:00.000Z"
+    }
+  ],
+  "orders": []
+}

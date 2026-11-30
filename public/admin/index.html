@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d0f">
+  <title>Mock Studio · Sunglasses API</title>
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./rules.css">
+  <script src="./rules.js" defer></script>
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <div class="studio-shell">
+    <nav class="rail" aria-label="Điều hướng chính">
+      <a class="rail-brand" href="./" aria-label="Sunglasses Studio">S.</a>
+      <a class="rail-link active" href="./" aria-current="page"><span aria-hidden="true">↔</span>Endpoints</a>
+      <a class="rail-link" href="./data.html"><span aria-hidden="true">▦</span>Dữ liệu</a>
+      <a class="rail-link" href="/health" target="_blank" rel="noopener"><span aria-hidden="true">⌁</span>API</a>
+      <span class="rail-bottom" title="Sunglasses API">SG</span>
+    </nav>
+    <main class="workspace">
+      <header class="workspace-header">
+        <div><div class="eyebrow">SUNGLASSES / API WORKSPACE</div><h1>Mock Studio <span class="project-badge">Development</span></h1><p>Tạo response của bạn. Kiểm thử mọi tình huống.</p></div>
+        <div id="studio-online" class="online"><span></span> Đang kết nối</div>
+      </header>
+      <div class="studio-body">
+        <aside class="endpoint-sidebar" aria-label="Danh sách endpoint">
+          <div class="sidebar-heading"><h2>Endpoints <span id="endpoint-count">0</span></h2><button id="new-endpoint" class="add-button" title="Tạo endpoint" aria-label="Tạo endpoint">+</button></div>
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="endpoint-search" type="search" placeholder="Tìm endpoint…" aria-label="Tìm endpoint"></label>
+          <div class="sidebar-caption">PROJECT ENDPOINTS</div>
+          <div id="endpoint-list" class="endpoint-list"></div>
+          <div class="sidebar-note"><span class="purple-dot"></span> Response được lưu vào db.json<a href="./data.html">Quản lý dữ liệu &amp; các trường →</a></div>
+        </aside>
+        <section class="editor-pane" aria-label="Chỉnh sửa endpoint">
+          <div class="endpoint-toolbar">
+            <div class="route-input"><select id="endpoint-method" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option></select><input id="endpoint-path" aria-label="Đường dẫn endpoint" placeholder="/users/:id"></div>
+            <button id="copy-url" class="icon-button" title="Sao chép URL" aria-label="Sao chép URL">⧉</button>
+            <button id="duplicate-endpoint" class="icon-button" title="Nhân bản endpoint" aria-label="Nhân bản endpoint">⊕</button>
+            <button id="delete-endpoint" class="icon-button danger-text" title="Xóa / khôi phục endpoint" aria-label="Xóa hoặc khôi phục endpoint">⌫</button>
+          </div>
+          <div class="endpoint-settings">
+            <label class="name-field">Tên endpoint<input id="endpoint-name" maxlength="120" placeholder="Tên endpoint"></label>
+            <label>Chế độ<select id="endpoint-mode"><option value="live">Dữ liệu thật</option><option value="mock">Mock response</option></select></label>
+            <label class="toggle-label"><input id="endpoint-enabled" type="checkbox" role="switch"> Bật endpoint</label>
+          </div>
+          <div id="live-notice" class="live-notice"><span>Endpoint đang dùng dữ liệu thật từ JSON Server.</span><button id="enable-mock" class="text-button">Chỉnh JSON response →</button></div>
+          <div class="response-bar">
+            <div class="response-picker"><label for="response-select">Response</label><select id="response-select" aria-label="Chọn response"></select></div>
+            <button id="add-response" class="small-button" title="Thêm response">+</button><button id="remove-response" class="small-button" title="Xóa response">−</button>
+            <button id="set-default" class="default-button">Mặc định</button>
+            <label class="compact-label">Status<input id="response-status" type="number" min="200" max="599" value="200"></label>
+            <label class="compact-label">Delay <span class="input-unit"><input id="endpoint-delay" type="number" min="0" max="10000" value="0"><span>ms</span></span></label>
+          </div>
+          <div class="editor-tabs" role="tablist" aria-label="Chi tiết response">
+            <button id="tab-body" role="tab" aria-selected="true" aria-controls="panel-body" class="active">Body <span>JSON</span></button>
+            <button id="tab-headers" role="tab" aria-selected="false" aria-controls="panel-headers">Headers</button>
+            <button id="tab-rules" role="tab" aria-selected="false" aria-controls="panel-rules">Rules <span id="rules-count">0</span></button>
+            <button id="tab-history" role="tab" aria-selected="false" aria-controls="panel-history">History <span id="history-count">0</span></button>
+            <button id="tab-logs" role="tab" aria-selected="false" aria-controls="panel-logs">Logs <span id="log-count">0</span></button>
+            <button id="format-json" class="format-button" title="Định dạng JSON">{} Format</button>
+          </div>
+          <div id="editor-error" class="error-banner" role="alert" hidden></div>
+          <div id="panel-body" class="editor-panel" role="tabpanel" aria-labelledby="tab-body">
+            <div class="code-caption"><span>response.json</span><span id="response-name-caption">Default response</span></div>
+            <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="response-body" class="json-input" aria-label="Nội dung JSON response" spellcheck="false" wrap="off">{}</textarea></div>
+            <div class="code-hint"><span>Biến: <code>{{params.id}}</code> <code>{{query.name}}</code></span><span id="json-validity">✓ JSON hợp lệ</span></div>
+          </div>
+          <div id="panel-headers" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-headers" hidden><h3>Response headers</h3><p>Nhập một object JSON, ví dụ {"X-Demo": "true"}. Content-Type được đặt là application/json.</p><textarea id="response-headers" class="headers-editor" aria-label="JSON response headers" spellcheck="false">{}</textarea></div>
+          <div id="panel-rules" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-rules" hidden><div class="section-heading"><div><h3>Response rules</h3><p class="rules-subtitle">Chọn response theo điều kiện của request.</p></div><button id="new-rule" class="primary-button">+ Thêm rule</button></div><p id="rules-notice" class="rules-notice"></p><div id="rules-list"></div><div class="rule-priority-note">Response không mặc định được xét theo thứ tự trong danh sách. Rule khớp đầu tiên được dùng; nếu không khớp, API trả response mặc định.</div></div>
+          <div id="panel-history" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-history" hidden><h3>Lịch sử thay đổi</h3><p>Lưu tối đa 10 phiên bản trước. Khôi phục sẽ tạo một phiên bản mới.</p><div id="history-list"></div></div>
+          <div id="panel-logs" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-logs" hidden><div class="section-heading"><h3>Request logs</h3><button id="refresh-logs" class="small-button">Làm mới</button></div><p>50 request gần nhất của endpoint. Nhật ký được giữ trong bộ nhớ và xóa khi khởi động lại.</p><div id="logs-list"></div></div>
+          <footer class="editor-footer"><span id="save-state" role="status" data-state="saved">Đang tải…</span><div><button id="reload-endpoint" class="secondary-button">Tải lại</button><button id="save-endpoint" class="primary-button">Lưu thay đổi <kbd>Ctrl S</kbd></button></div></footer>
+        </section>
+        <aside class="request-panel" aria-label="Gọi thử API">
+          <div class="playground-heading"><span class="play-icon">▷</span><div><h2>API Playground</h2><p>Gửi request, xem kết quả ngay.</p></div></div>
+          <label class="field-label" for="try-path">REQUEST URL</label><div class="base-url" id="base-url"></div><input id="try-path" class="try-path" aria-label="Đường dẫn gọi thử" placeholder="/products">
+          <details class="request-header-details"><summary>Request headers <span>JSON</span></summary><textarea id="try-request-headers" class="try-body" aria-label="Request headers JSON" spellcheck="false">{}</textarea></details>
+          <div id="try-body-wrap"><div class="request-body-heading"><label class="field-label" for="try-body">REQUEST BODY</label><select id="try-content-type" aria-label="Request content type"><option value="application/json">JSON</option><option value="application/xml">XML</option><option value="text/plain">Text</option></select></div><textarea id="try-body" class="try-body" spellcheck="false">{}</textarea></div>
+          <button id="try-endpoint" class="primary-button send-button">Gửi request <span>→</span></button>
+          <p id="request-note" class="request-note">Thay :id trong URL bằng giá trị bạn muốn thử.</p>
+          <div class="result-heading"><span>RESPONSE</span><span id="try-status">Chưa gửi</span><span id="try-time"></span></div>
+          <pre id="try-output" class="try-output">Response sẽ xuất hiện ở đây sau khi gửi request.</pre>
+          <details class="response-details"><summary>Response headers</summary><pre id="try-headers">—</pre></details>
+          <div class="playground-tip"><span>✧</span><div><strong>Một endpoint, nhiều tình huống</strong><p>Thêm response và đặt Rules để trả kết quả theo body, query, URL hoặc header. Response mặc định dùng khi không có rule khớp.</p></div></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="endpoint-dialog" aria-labelledby="create-title"><form id="endpoint-create-form"><div class="dialog-heading"><span class="dialog-icon">↔</span><h2 id="create-title">Endpoint mới</h2><p>Thiết lập đường dẫn và bắt đầu viết response.</p></div><label>Tên endpoint<input id="create-name" required maxlength="120" placeholder="Ví dụ: Chi tiết người dùng"></label><div class="dialog-route"><label>Method<select id="create-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option></select></label><label>Path<input id="create-path" required placeholder="/users/:id"></label></div><p id="create-error" class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" id="create-cancel" class="secondary-button">Hủy</button><button id="create-submit" class="primary-button">Tạo endpoint</button></div></form></dialog>
+  <dialog id="response-dialog"><form id="response-create-form"><div class="dialog-heading"><h2>Thêm response</h2><p>Ví dụ: Thành công, Không tìm thấy, Lỗi máy chủ.</p></div><label>Tên response<input id="create-response-name" required maxlength="100" placeholder="Không tìm thấy"></label><label>HTTP status<input id="create-response-status" type="number" min="200" max="599" value="404" required></label><div class="dialog-actions"><button type="button" id="response-cancel" class="secondary-button">Hủy</button><button class="primary-button">Thêm response</button></div></form></dialog>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Xác nhận</h2><p id="confirm-text"></p><div class="dialog-actions"><button class="secondary-button" value="cancel">Hủy</button><button id="confirm-action" class="primary-button" value="confirm">Xác nhận</button></div></form></dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
