@@ -38,6 +38,30 @@ npm run db:init
 
 Sau đó chạy `npm start`, mở <http://localhost:3000/products> và <http://localhost:3000/admin/>. Khi `.env` trỏ tới Neon, mọi chỉnh sửa trong giao diện local tác động vào branch/namespace Neon đã chọn.
 
+## Nhập thêm sản phẩm vào Neon đang dùng
+
+Với file chứa **mảng sản phẩm** như `products_all.json`, dùng `products:import`. Lệnh này cập nhật namespace hiện tại; `db:import` ở trên dành cho toàn bộ database và chỉ nhận namespace chưa có dữ liệu.
+
+Chạy kiểm tra trước; mặc định chưa nhập sản phẩm:
+
+```sh
+node --env-file-if-exists=.env scripts/import-products.js "path/to/products_all.json"
+```
+
+Kết quả cho biết số sản phẩm mới, thay đổi, giữ nguyên, các endpoint cần chuyển và `revision` hiện tại. Thay `REV` bằng revision vừa nhận để áp dụng đúng bản đã kiểm tra:
+
+```sh
+node --env-file-if-exists=.env scripts/import-products.js "path/to/products_all.json" --apply --expected-revision=REV
+```
+
+ID chưa có được thêm; ID trùng được thay bằng object tương ứng trong file. Sản phẩm ngoài các ID của file và các collection khác được giữ nguyên. Nếu thiếu `categoryId`, lệnh tìm danh mục theo slug: shape `Chữ nhật`/`Vuông` → `square-rectangle`, `Tròn` → `round`, còn lại → `aviator-other`. `categoryId` đã có trong file phải tham chiếu một danh mục hợp lệ.
+
+Lệnh chuyển `GET /products` và `GET /products/:id` sang **Dữ liệu thật**, đồng thời tắt các endpoint GET tùy chỉnh có đường dẫn cố định trùng ID được nhập, ví dụ `/products/1`. Cấu hình response và lịch sử được giữ lại; mỗi cấu hình thay đổi có thêm bản lịch sử. Vì vậy cả 50 sản phẩm dùng chung `GET /products/:id`, không cần tạo 50 endpoint riêng.
+
+Trước khi ghi, toàn bộ dữ liệu hiện tại được sao lưu tại `data/backups/products-*/before-import.json`, kèm revision trong `summary.json`. Nếu revision đã thay đổi, lệnh dừng để bạn chạy kiểm tra lại. Nhập lại cùng dữ liệu không ghi thêm khi không có thay đổi.
+
+Để Vercel thấy ngay các sản phẩm này, dùng cùng `DATABASE_URL` và `DATABASE_NAMESPACE` với cấu hình `.env` đã chạy lệnh. Dữ liệu nằm trong Neon; không cần đẩy file sản phẩm hoặc bản sao lưu lên Git hay deploy lại để cập nhật dữ liệu.
+
 ## Kết nối GitHub với Vercel
 
 1. Đẩy repository lên GitHub, gồm `app.js`, `vercel.json`, `package.json`, `package-lock.json`, `src/`, `seed/` và `public/`. `.env` và `data/db.json` được bỏ qua; không thêm chúng vào Git.

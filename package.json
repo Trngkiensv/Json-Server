@@ -15,7 +15,8 @@
     "validate:seed": "node scripts/validate-seed.js",
     "db:reset": "node --env-file-if-exists=.env scripts/reset-db.js",
     "db:init": "node --env-file-if-exists=.env scripts/neon-init.js",
-    "db:import": "node --env-file-if-exists=.env scripts/neon-import.js"
+    "db:import": "node --env-file-if-exists=.env scripts/neon-import.js",
+    "products:import": "node --env-file-if-exists=.env scripts/import-products.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
