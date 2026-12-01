@@ -3,6 +3,7 @@
 const { randomUUID } = require('node:crypto');
 const { RESOURCES } = require('./config');
 const { validateRules, selectResponse, catalog } = require('./mock-rules');
+const responseTemplate = require('../public/admin/response-template');
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'];
 const RESERVED = new Set(['admin', 'admin-api', 'health', 'images', 'db', 'adminschema', 'mockstudio']);
 const BLOCKED_HEADERS = /^(?:access-control-|connection$|content-length$|transfer-encoding$|set-cookie$|content-type$|content-encoding$|location$|host$|keep-alive$|trailer$|upgrade$|proxy-)/i;
@@ -38,6 +39,10 @@ function validateEndpoint(endpoint) {
     if (!text(response.name) || response.name.length > 100) errors.push('Tên response phải có 1–100 ký tự.');
     if (!Number.isInteger(response.status) || response.status < 200 || response.status > 599) errors.push('Status cần nằm trong 200–599.');
     if (!own(response, 'body')) errors.push('Response cần body JSON.');
+    try {
+      if (own(response, 'bodyTemplate')) responseTemplate.validate(response.bodyTemplate);
+      else if (own(response, 'body')) responseTemplate.validateJson(response.body);
+    } catch (error) { errors.push('Response template: ' + error.message); }
     if (!object(response.headers)) { errors.push('Headers phải là object.'); continue; }
     if (Object.keys(response.headers).length > 20) errors.push('Tối đa 20 header tùy chỉnh.');
     for (const [key, value] of Object.entries(response.headers)) {
@@ -125,15 +130,6 @@ function matchPath(pattern, actual) {
   }
   return params;
 }
-function substitute(value, params, query) {
-  if (typeof value === 'string') return value.replace(/\{\{(params|query)\.([a-zA-Z0-9]+)\}\}/g, (_match, source, key) => {
-    const result = (source === 'params' ? params : query)[key];
-    return typeof result === 'string' ? result : '';
-  });
-  if (Array.isArray(value)) return value.map((entry) => substitute(entry, params, query));
-  if (object(value)) return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, substitute(entry, params, query)]));
-  return value;
-}
 function mountStudio(app, router, config, persist) {
   const logs = [];
   const list = () => allEndpoints(router.db.getState());
@@ -204,10 +200,13 @@ function mountStudio(app, router, config, persist) {
     const selectedResponse = matching.response;
     const send = () => {
       if (res.destroyed) return;
-      for (const [key, value] of Object.entries(selectedResponse.headers)) res.set(key, value);
-      res.set('Content-Type', 'application/json; charset=utf-8'); res.status(selectedResponse.status);
-      if (req.method === 'HEAD' || [204, 205, 304].includes(selectedResponse.status)) return res.end();
-      res.json(substitute(selectedResponse.body, params, req.query));
+      try {
+        for (const [key, value] of Object.entries(selectedResponse.headers)) res.set(key, value);
+        res.set('Content-Type', 'application/json; charset=utf-8'); res.status(selectedResponse.status);
+        if (req.method === 'HEAD' || [204, 205, 304].includes(selectedResponse.status)) return res.end();
+        const context = { body: req.body, params, query: req.query };
+        res.json(own(selectedResponse, 'bodyTemplate') ? responseTemplate.render(selectedResponse.bodyTemplate, context) : responseTemplate.renderJson(selectedResponse.body, context));
+      } catch (error) { next(error); }
     };
     if (!endpoint.delayMs) return send();
     const timer = setTimeout(send, endpoint.delayMs); res.once('close', () => clearTimeout(timer));

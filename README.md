@@ -69,7 +69,7 @@ These are sample products and illustrations, with no claims of certifications or
 
 All five collections support GET, POST, PUT, PATCH and DELETE using standard collection/item routes. `GET /health` returns `{"status":"ok"}`. The API is mounted at the root, without an `/api` prefix.
 
-The thirty built-in endpoints start in **Live** mode and retain normal JSON Server CRUD behavior. Switching one to **Mock response** serves its selected response instead: the body can have any valid JSON structure, and POST/PUT/PATCH/DELETE mock responses do not change resource records. Switch back to Live, disable the mock configuration, or reset the built-in endpoint to restore normal behavior. Custom mock endpoints support GET, POST, PUT, PATCH, DELETE and HEAD, dynamic path parameters and `{{params.id}}` / `{{query.name}}` string substitutions. Mock responses have a configurable 0–10000 ms delay and up to twenty response variants; the chosen default is returned to callers.
+The thirty built-in endpoints start in **Live** mode and retain normal JSON Server CRUD behavior. Switching one to **Mock response** serves its selected response instead: the body can contain JSON or a response template, and POST/PUT/PATCH/DELETE mock responses do not change resource records. Switch back to Live, disable the mock configuration, or reset the built-in endpoint to restore normal behavior. Custom mock endpoints support GET, POST, PUT, PATCH, DELETE and HEAD, dynamic path parameters, and `body`, `params` and `query` placeholders. Mock responses have a configurable 0–10000 ms delay and up to twenty response variants; rules select a matching variant or return the chosen default.
 
 Examples (`curl.exe` on Windows PowerShell if `curl` is an alias):
 
@@ -86,6 +86,31 @@ curl "http://localhost:3000/reviews?productId=1"
 `q` performs literal, case-insensitive product-name matching. `q=Black` returns exactly Classic Black and Everyday Black in the seed. Filters, sorting and pagination compose with search. Pagination keeps the direct array body; read `X-Total-Count` and `Link` headers for totals/navigation.
 
 Read the [complete endpoint and CRUD reference](docs/api.md), including runnable JSON write examples and order validation.
+
+### Response templates
+
+Paste this directly into the Mock Studio **Body** editor for a mock POST endpoint:
+
+```text
+{
+  "id": 104,
+  "productId": {{body.productId}},
+  "userName": "{{body.userName}}",
+  "rating": {{body.rating}},
+  "title": "{{body.title}}",
+  "comment": "{{body.comment}}",
+  "color": "{{body.color}}",
+  "size": "{{body.size}}",
+  "images": [],
+  "createdAt": "{{body.createdAt}}"
+}
+```
+
+This is template source, not static JSON before substitution. Unquoted placeholders retain the supplied JSON type; quoted placeholders produce safely escaped strings. For example, a request containing `{"productId":8,"rating":4.5,"userName":"Mai"}` returns numeric `productId`/`rating` and a string `userName`. Nested paths such as `{{body.user.name}}` and `{{body.items[0].id}}`, complete-body `{{body}}`, `{{params.id}}` and `{{query.name}}` are supported. Missing unquoted values become `null`; missing quoted values become empty strings. Values inserted from a request are not evaluated again.
+
+The editor detects templates automatically. Format, auto-save, Ctrl+S, conditional responses and History preserve template behavior across file-backed or Neon-backed restarts. Existing JSON responses continue working, including placeholders inside strings. For the admin API, keep the ordinary JSON `body` field or use optional `bodyTemplate: "<source text>"` with `body: null`; remove `bodyTemplate` to return to a static body. The [admin guide](docs/admin.md#response-template-lấy-dữ-liệu-từ-request) includes a complete response configuration example.
+
+Templates support values only, not dynamic object keys or executable expressions. JavaScript/function calls and prototype paths are rejected. Limits are 256 KiB per template, 2000 placeholders, JSON depth 100 and placeholder paths of 500 characters. Invalid configuration is rejected without replacing the saved version. Literal fields such as `id: 104` remain fixed, and timestamps must be supplied by the request if desired.
 
 ## Storage
 

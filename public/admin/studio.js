@@ -3,6 +3,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const API = '/admin-api/mock';
+  const templates = window.ResponseTemplate;
   const state = { endpoints: [], endpoint: null, responseId: null, dirty: false, version: 0, timer: null, saving: null, loading: false, tab: 'body' };
   const pretty = (value) => JSON.stringify(value, null, 2);
   const node = (tag, className, value) => {
@@ -37,8 +38,10 @@
   function lines() {
     $('line-numbers').textContent = Array.from({ length: $('response-body').value.split('\n').length }, (_, index) => index + 1).join('\n');
     $('line-numbers').scrollTop = $('response-body').scrollTop;
-    try { JSON.parse($('response-body').value); $('json-validity').textContent = '✓ JSON hợp lệ'; }
-    catch { $('json-validity').textContent = 'JSON chưa hợp lệ'; }
+    try {
+      const parsed = templates.parse($('response-body').value);
+      $('json-validity').textContent = parsed.isTemplate ? '✓ Template hợp lệ' : '✓ JSON hợp lệ';
+    } catch { $('json-validity').textContent = 'JSON / template chưa hợp lệ'; }
   }
   function collect() {
     if (!state.endpoint) throw new Error('Chọn một endpoint trước.');
@@ -50,7 +53,13 @@
     endpoint.enabled = $('endpoint-enabled').checked;
     endpoint.delayMs = Number($('endpoint-delay').value);
     const response = endpoint.responses.find((item) => item.id === state.responseId);
-    try { response.body = JSON.parse($('response-body').value); } catch (cause) { throw new Error('Body JSON chưa hợp lệ: ' + cause.message); }
+    try {
+      const source = $('response-body').value;
+      const parsed = templates.parse(source);
+      response.body = parsed.value;
+      if (parsed.hasRawTokens) response.bodyTemplate = source;
+      else delete response.bodyTemplate;
+    } catch (cause) { throw new Error('Body JSON / template chưa hợp lệ: ' + cause.message); }
     try { response.headers = JSON.parse($('response-headers').value); } catch (cause) { throw new Error('Headers JSON chưa hợp lệ: ' + cause.message); }
     response.status = Number($('response-status').value);
     if (!Number.isInteger(response.status) || response.status < 200 || response.status > 599) throw new Error('Status phải là số nguyên từ 200 đến 599.');
@@ -153,7 +162,7 @@
   function renderResponse() {
     const response = activeResponse();
     if (!response) return;
-    $('response-body').value = pretty(response.body);
+    $('response-body').value = response.bodyTemplate ?? pretty(response.body);
     $('response-headers').value = pretty(response.headers);
     $('response-status').value = response.status;
     $('response-name-caption').textContent = response.name;
@@ -325,7 +334,7 @@
   });
   $('format-json').addEventListener('click', () => {
     const field = $(state.tab === 'headers' ? 'response-headers' : 'response-body');
-    try { field.value = pretty(JSON.parse(field.value)); lines(); if (!field.readOnly) markDirty(); }
+    try { field.value = state.tab === 'headers' ? pretty(JSON.parse(field.value)) : templates.format(field.value); lines(); if (!field.readOnly) markDirty(); }
     catch (cause) { error('Không thể định dạng JSON: ' + cause.message); }
   });
   $('save-endpoint').addEventListener('click', () => save());

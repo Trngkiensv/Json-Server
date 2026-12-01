@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./studio.css">
   <link rel="stylesheet" href="./rules.css">
   <script src="./rules.js" defer></script>
+  <script src="./response-template.js" defer></script>
   <script src="./studio.js" defer></script>
 </head>
 <body>
@@ -64,7 +65,7 @@
           <div id="panel-body" class="editor-panel" role="tabpanel" aria-labelledby="tab-body">
             <div class="code-caption"><span>response.json</span><span id="response-name-caption">Default response</span></div>
             <div class="code-editor"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="response-body" class="json-input" aria-label="Nội dung JSON response" spellcheck="false" wrap="off">{}</textarea></div>
-            <div class="code-hint"><span>Biến: <code>{{params.id}}</code> <code>{{query.name}}</code></span><span id="json-validity">✓ JSON hợp lệ</span></div>
+            <div class="code-hint"><span>Biến: <code>{{body.productId}}</code> <code>{{params.id}}</code> <code>{{query.name}}</code><br>Không có dấu nháy: giữ kiểu dữ liệu. Có dấu nháy: chuỗi.</span><span id="json-validity">✓ JSON hợp lệ</span></div>
           </div>
           <div id="panel-headers" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-headers" hidden><h3>Response headers</h3><p>Nhập một object JSON, ví dụ {"X-Demo": "true"}. Content-Type được đặt là application/json.</p><textarea id="response-headers" class="headers-editor" aria-label="JSON response headers" spellcheck="false">{}</textarea></div>
           <div id="panel-rules" class="editor-panel pad-panel" role="tabpanel" aria-labelledby="tab-rules" hidden><div class="section-heading"><div><h3>Response rules</h3><p class="rules-subtitle">Chọn response theo điều kiện của request.</p></div><button id="new-rule" class="primary-button">+ Thêm rule</button></div><p id="rules-notice" class="rules-notice"></p><div id="rules-list"></div><div class="rule-priority-note">Response không mặc định được xét theo thứ tự trong danh sách. Rule khớp đầu tiên được dùng; nếu không khớp, API trả response mặc định.</div></div>

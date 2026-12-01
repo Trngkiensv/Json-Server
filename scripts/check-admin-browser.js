@@ -101,8 +101,9 @@ async function main() {
       await delay(100);
     }
     if (!port) throw new Error(`Browser did not start: ${browserLog.slice(-1500)}`);
-    const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-    cdp = await connect(pages.find((entry) => entry.type === 'page').webSocketDebuggerUrl);
+    // A fresh target avoids attaching to Chromium's initial tab while its renderer starts.
+    const page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+    cdp = await connect(page.webSocketDebuggerUrl);
     await cdp.send('Runtime.enable'); await cdp.send('Page.enable');
     const evaluate = async (expression) => {
       const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
@@ -121,6 +122,7 @@ async function main() {
     await exerciseUI({ evaluate, waitFor, cdp, origin });
     await exerciseStudio({ evaluate, waitFor, cdp, origin });
     await exerciseRules({ evaluate, waitFor, cdp, origin });
+    await exerciseTemplates({ evaluate, waitFor, cdp, origin });
     const exceptions = cdp.events.filter((event) => event.method === 'Runtime.exceptionThrown');
     assert.equal(exceptions.length, 0, 'Browser JavaScript exceptions occurred.');
     console.log('Browser checks passed without JavaScript exceptions.');
@@ -180,7 +182,11 @@ async function exerciseUI({ evaluate, waitFor, cdp }) {
   await fill('tr[data-field=brand] .schema-name', 'manufacturer'); await click('#schema-save');
   await waitFor('!!document.querySelector("tr[data-field=manufacturer]") && document.querySelector("#schema-dirty").textContent === "Cấu trúc đã được lưu"', 'rename field');
   assert.ok((await api('products')).every((record) => record.manufacturer === 'Browser Brand' && !Object.hasOwn(record, 'brand')));
-  await click('tr[data-field=manufacturer] .danger'); await click('#confirm-accept'); await click('#schema-save');
+  await click('tr[data-field=manufacturer] .danger');
+  await waitFor('document.querySelector("#confirm-dialog").open', 'remove field confirmation');
+  await click('#confirm-accept');
+  await waitFor('!document.querySelector("tr[data-field=manufacturer]") && !document.querySelector("#schema-save").disabled', 'field marked for removal');
+  await click('#schema-save');
   await waitFor('document.querySelector("#schema-dirty").textContent === "Cấu trúc đã được lưu" && !document.querySelector("tr[data-field=manufacturer]")', 'remove field');
   assert.ok((await api('products')).every((record) => !Object.hasOwn(record, 'manufacturer')));
   console.log('Browser: custom field defaults, protected core fields, rename and delete passed.');
@@ -219,7 +225,7 @@ async function exerciseStudio({ evaluate, waitFor, cdp, origin }) {
   await cdp.send('Page.navigate', { url: origin + '/admin/' });
   await waitFor('document.querySelectorAll(".endpoint-item").length === 30 && document.querySelector("#endpoint-name").value', 'studio endpoint list');
   await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "200"', 'live API request');
+  await waitFor('document.querySelector("#try-status").textContent === "200" && !document.querySelector("#try-endpoint").disabled', 'live API request');
   assert.equal(JSON.parse(await evaluate('document.querySelector("#try-output").textContent')).length, 24);
 
   await click('#new-endpoint'); await waitFor('document.querySelector("#endpoint-dialog").open', 'new endpoint dialog');
@@ -255,7 +261,7 @@ async function exerciseStudio({ evaluate, waitFor, cdp, origin }) {
   await click('#set-default'); await click('#save-endpoint'); await saved();
   assert.equal((await api('/demo/users/99')).status, 404);
   await fill('#try-path', '/demo/users/99'); await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "404"', 'mock error response in playground');
+  await waitFor('document.querySelector("#try-status").textContent === "404" && !document.querySelector("#try-endpoint").disabled', 'mock error response in playground');
   await click('#tab-logs'); await waitFor('document.querySelectorAll(".log-item").length >= 3', 'request logs');
   await click('#tab-history'); assert.ok(await evaluate('document.querySelectorAll(".history-item").length >= 1'));
   await click('.history-item button'); await waitFor('document.querySelector("#confirm-dialog").open', 'restore confirmation');
@@ -265,7 +271,7 @@ async function exerciseStudio({ evaluate, waitFor, cdp, origin }) {
   console.log('Browser: studio create, JSON validation/autosave, status/delay/headers, response variants, history restore and logs passed.');
 
   await click('#tab-body'); await fill('#try-path', '/demo/users/42?source=playground'); await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "201"', 'restored request');
+  await waitFor('document.querySelector("#try-status").textContent === "201" && !document.querySelector("#try-endpoint").disabled', 'restored request');
   await evaluate('document.querySelector("#toast-region").replaceChildren(); window.scrollTo(0,0)');
   assert.ok(await evaluate('document.documentElement.scrollWidth <= 1442'), 'Studio desktop should not overflow.');
   const directory = path.join(__dirname, '..', 'data');
@@ -333,21 +339,21 @@ async function exerciseRules({ evaluate, waitFor, cdp, origin }) {
   assert.equal(await evaluate('document.querySelectorAll(".rule-card").length'), 1);
   await fill('#try-path', '/rule-demo/users/7?tenant=dunder');
   await fill('#try-body', '{"user":{"name":"Michael Scott"}}'); await fill('#try-request-headers', '{"X-Team":"Sales"}');
-  await click('#try-endpoint'); await waitFor('document.querySelector("#try-status").textContent === "202"', 'AND OR conditions matched in playground');
+  await click('#try-endpoint'); await waitFor('document.querySelector("#try-status").textContent === "202" && !document.querySelector("#try-endpoint").disabled', 'AND OR conditions matched in playground');
   assert.equal(JSON.parse(await evaluate('document.querySelector("#try-output").textContent')).result, 'matched');
   await fill('#try-body', '{"user":{"name":"Dwight Schrute"}}'); await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "200"', 'unmatched conditions use fallback');
+  await waitFor('document.querySelector("#try-status").textContent === "200" && !document.querySelector("#try-endpoint").disabled', 'unmatched conditions use fallback');
   assert.equal(JSON.parse(await evaluate('document.querySelector("#try-output").textContent')).result, 'fallback');
   await fill('#try-body', '{"user":{"name":"Michael Scott"}}'); await fill('#try-request-headers', '{}'); await fill('#try-path', '/rule-demo/users/42?tenant=dunder'); await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "202"', 'nested OR uses URL parameter');
+  await waitFor('document.querySelector("#try-status").textContent === "202" && !document.querySelector("#try-endpoint").disabled', 'nested OR uses URL parameter');
   await click('.rule-card [data-action=toggle-rule]'); await saved(); await click('#try-endpoint');
-  await waitFor('document.querySelector("#try-status").textContent === "200"', 'disabled rule falls back');
+  await waitFor('document.querySelector("#try-status").textContent === "200" && !document.querySelector("#try-endpoint").disabled', 'disabled rule falls back');
   await click('.rule-card [data-action=toggle-rule]'); await saved();
   await click('.rule-card [data-action=edit-rule]'); await waitFor('document.querySelector("#rule-dialog").open', 'rule edit dialog');
   await condition(0, 'body', 'user.name', 'regex', '[');
   await click('#rule-save'); await waitFor('document.querySelector("#rule-dialog").open && !document.querySelector("#rule-error").hidden && document.querySelector("#rule-error").textContent', 'invalid regex stays in editor');
   await click('#rule-cancel');
-  await click('#try-endpoint'); await waitFor('document.querySelector("#try-status").textContent === "202"', 'cancelled invalid draft preserves saved rule');
+  await click('#try-endpoint'); await waitFor('document.querySelector("#try-status").textContent === "202" && !document.querySelector("#try-endpoint").disabled', 'cancelled invalid draft preserves saved rule');
   await evaluate('window.__ruleOriginalFetch=window.fetch; window.fetch=(...args)=>String(args[0]).endsWith("/admin-api/mock/rules/validate") ? new Promise(resolve=>setTimeout(resolve,400)).then(()=>window.__ruleOriginalFetch(...args)) : window.__ruleOriginalFetch(...args)');
   await click('.rule-card [data-action=edit-rule]'); await fill('#rule-name', 'Cancelled pending change'); await click('#rule-save');
   await waitFor('document.querySelector("#rule-save").disabled', 'rule validation pending');
@@ -367,6 +373,58 @@ async function exerciseRules({ evaluate, waitFor, cdp, origin }) {
   await fill('#response-select', responseId, 'change'); await click('#tab-rules');
   assert.equal(await evaluate('document.querySelectorAll(".rule-card").length'), 1);
   console.log('Browser: dark theme, rule builder AND/OR groups, body/query/header/URL matching, fallback, toggles, invalid drafts and refresh persistence passed; screenshots in data/rules-*.png.');
+}
+
+async function exerciseTemplates({ evaluate, waitFor, cdp, origin }) {
+  const click = (selector) => evaluate('document.querySelector(' + JSON.stringify(selector) + ').click()');
+  const fill = (selector, value, event = 'input') => evaluate('(() => {const el=document.querySelector(' + JSON.stringify(selector) + '); el.value=' + JSON.stringify(value) + '; el.dispatchEvent(new Event(' + JSON.stringify(event) + ',{bubbles:true}));})()');
+  const saved = () => waitFor('document.querySelector("#save-state").dataset.state === "saved"', 'template save');
+  const endpoint = () => evaluate('fetch("/admin-api/mock/endpoints").then(r=>r.json()).then(r=>r.endpoints.find(e=>e.path==="/template/reviews")).then(e=>fetch("/admin-api/mock/endpoints/"+e.id)).then(r=>r.json())');
+  const template = '{"id":104,"productId":{{body.productId}},"userName":"{{body.userName}}","rating":{{body.rating}},"title":"{{body.title}}","comment":"{{body.comment}}","color":"{{body.color}}","size":"{{body.size}}","images":[],"createdAt":"{{body.createdAt}}"}';
+  const body = { productId: 7, userName: 'Mai "Nguyễn" \\ shop\n{{query.literal}}', rating: 5, title: 'Kính đẹp', comment: 'Đã nhận hàng', color: 'Đen', size: 'M', createdAt: '2026-12-01T12:00:00.000Z' };
+  await click('#new-endpoint'); await waitFor('document.querySelector("#endpoint-dialog").open', 'template endpoint dialog');
+  await fill('#create-name', 'Review template'); await fill('#create-method', 'POST', 'change'); await fill('#create-path', '/template/reviews'); await click('#create-submit');
+  await waitFor('!document.querySelector("#endpoint-dialog").open && document.querySelector("#endpoint-path").value === "/template/reviews"', 'template endpoint created');
+  await click('#tab-body'); await fill('#response-body', template); await fill('#response-status', '201');
+  assert.ok((await evaluate('document.querySelector("#json-validity").textContent')).includes('Template hợp lệ'));
+  await click('#format-json');
+  const formatted = await evaluate('document.querySelector("#response-body").value');
+  assert.match(formatted, /"productId": \{\{body\.productId\}\}/);
+  await click('#save-endpoint'); await saved();
+  let stored = await endpoint();
+  assert.equal(stored.responses[0].bodyTemplate, formatted); assert.equal(stored.responses[0].body, null);
+  await fill('#try-body', JSON.stringify(body)); await click('#try-endpoint');
+  await waitFor('document.querySelector("#try-status").textContent === "201" && !document.querySelector("#try-endpoint").disabled', 'typed template playground response');
+  const result = JSON.parse(await evaluate('document.querySelector("#try-output").textContent'));
+  assert.deepEqual(result, { id: 104, ...body, images: [] });
+  assert.equal(typeof result.productId, 'number'); assert.equal(typeof result.rating, 'number');
+
+  await fill('#response-body', '{"productId":{{body.productId}}1}');
+  await waitFor('!document.querySelector("#editor-error").hidden', 'invalid template feedback');
+  await delay(1100);
+  assert.equal((await endpoint()).revision, stored.revision, 'Invalid template must preserve saved data.');
+  await fill('#response-body', formatted); await click('#save-endpoint'); await saved();
+  await cdp.send('Page.navigate', { url: origin + '/admin/' });
+  await waitFor('document.querySelectorAll(".endpoint-item").length === 33 && document.querySelector("#endpoint-name").value', 'template retained after refresh');
+  stored = await endpoint(); await click('[data-endpoint-id="' + stored.id + '"]');
+  await waitFor('document.querySelector("#endpoint-path").value === "/template/reviews"', 'template editor reloaded');
+  assert.equal(await evaluate('document.querySelector("#response-body").value'), formatted);
+
+  await fill('#response-body', '{"plain":true}'); await click('#save-endpoint'); await saved();
+  stored = await endpoint();
+  assert.equal(Object.hasOwn(stored.responses[0], 'bodyTemplate'), false, 'Switching to JSON clears the old template.');
+  assert.deepEqual(stored.responses[0].body, { plain: true });
+  await click('#tab-history'); await click('.history-item button');
+  await waitFor('document.querySelector("#confirm-dialog").open', 'template history restore dialog');
+  await click('#confirm-action'); await saved();
+  await waitFor('document.querySelector("#response-body").value.includes("{{body.productId}}")', 'template restored from history');
+  assert.equal((await endpoint()).responses[0].bodyTemplate, formatted);
+  await click('#tab-body');
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= 1442'), 'Template desktop should not overflow.');
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  assert.ok(await evaluate('document.documentElement.scrollWidth <= 392'), 'Template hint should fit on mobile.');
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  console.log('Browser: review template paste, typed response, escaping, Format, invalid draft protection, refresh, JSON switch and history restore passed.');
 }
 
 main().catch((error) => { console.error(error.stack); process.exitCode = 1; });

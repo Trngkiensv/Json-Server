@@ -5,7 +5,7 @@ Chạy `npm start`, sau đó mở **<http://localhost:3000/admin/>** để dùng
 ## Tạo endpoint và sửa JSON response
 
 1. Bấm **+ (Tạo endpoint)**, nhập tên, chọn HTTP method và đường dẫn, ví dụ `GET /mock/products/:id`.
-2. Sửa toàn bộ JSON trong tab **Body**. Có thể thêm, đổi tên hoặc xóa trường, dùng object, array, chuỗi, số, boolean hoặc `null`.
+2. Sửa toàn bộ JSON hoặc response template trong tab **Body**. Có thể thêm, đổi tên hoặc xóa trường, dùng object, array, chuỗi, số, boolean hoặc `null`.
 3. Đặt HTTP status và delay từ **0 đến 10000 ms**. Status hỗ trợ 200–599; HEAD và status 204/205/304 không gửi body theo quy tắc HTTP.
 4. Trong tab **Headers**, nhập một JSON object, ví dụ `{ "X-Demo": "sunglasses" }`. Tối đa 20 header, giá trị phải là chuỗi. Content-Type được cố định là JSON; các header hệ thống như CORS, Content-Length, Set-Cookie và Connection không thể ghi đè.
 5. Chờ trạng thái **Đã lưu**, hoặc bấm **Lưu thay đổi** / **Ctrl+S** (macOS: **Cmd+S**).
@@ -24,7 +24,55 @@ Ví dụ body cho `GET /mock/products/:id`:
 }
 ```
 
-Gọi `/mock/products/12?name=Classic` trả `id` là chuỗi `"12"` và `name` là `"Classic"`. Chỉ các chuỗi theo mẫu `{{params.tenThamSo}}` và `{{query.tenThamSo}}` được thay thế, kể cả trong object/array lồng nhau; tham số không tồn tại thành chuỗi rỗng. Không thực thi JavaScript trong body. Đường dẫn hỗ trợ các đoạn chữ, số, `_`, `-` và tham số dạng `:id`; nhập query ở URL gọi thử thay vì trong định nghĩa path.
+Gọi `/mock/products/12?name=Classic` trả `id` là chuỗi `"12"` và `name` là `"Classic"`. Đường dẫn hỗ trợ các đoạn chữ, số, `_`, `-` và tham số dạng `:id`; nhập query ở URL gọi thử thay vì trong định nghĩa path.
+
+## Response template lấy dữ liệu từ request
+
+Trong tab **Body**, có thể dán trực tiếp template sau cho một endpoint `POST`, hoặc chuyển `POST /reviews` sang **Mock response**:
+
+```text
+{
+  "id": 104,
+  "productId": {{body.productId}},
+  "userName": "{{body.userName}}",
+  "rating": {{body.rating}},
+  "title": "{{body.title}}",
+  "comment": "{{body.comment}}",
+  "color": "{{body.color}}",
+  "size": "{{body.size}}",
+  "images": [],
+  "createdAt": "{{body.createdAt}}"
+}
+```
+
+Đây là **template**, chưa phải JSON tĩnh hợp lệ khi còn placeholder không có dấu ngoặc kép. Giao diện tự nhận diện JSON/template; nút **Định dạng** giữ nguyên placeholder. Template hợp lệ dùng cùng cơ chế tự lưu, **Ctrl+S**, nhiều response và **History**. Lịch sử và nguồn template được giữ trong file local hoặc Neon như các cấu hình khác.
+
+| Cú pháp | Kết quả |
+| --- | --- |
+| `{{body.productId}}` | Lấy từ request JSON, giữ kiểu số/boolean/object/array/chuỗi/`null` |
+| `"{{body.userName}}"` | Luôn tạo chuỗi; dấu nháy, dấu gạch chéo và xuống dòng được escape an toàn |
+| `{{body.user.rating}}`, `{{body.items[0].id}}` | Đọc thuộc tính lồng nhau hoặc phần tử mảng |
+| `"{{params.id}}"`, `"{{query.name}}"` | Đọc tham số đường dẫn hoặc query string |
+| `{{body.missing}}` / `"{{body.missing}}"` | Thuộc tính thiếu lần lượt thành `null` / chuỗi rỗng `""` |
+
+Ví dụ gửi request `{"productId":8,"rating":4.5,"userName":"Mai"}`: response có `productId: 8`, `rating: 4.5` đúng kiểu số và `userName: "Mai"`. Các trường chuỗi còn thiếu thành chuỗi rỗng. `id: 104` và `images: []` giữ nguyên theo template; API không tự tạo ID hoặc thời gian. Muốn có `createdAt`, frontend cần gửi trường đó. Placeholder được thay một lần; nội dung request chứa `{{...}}` được giữ nguyên, không chạy tiếp như một template.
+
+Nguồn được hỗ trợ là `body`, `params`, `query`, kể cả `{{body}}` để trả toàn bộ request JSON. Placeholder chỉ nằm ở giá trị; tên khóa object vẫn là chuỗi JSON cố định. Không hỗ trợ biểu thức JavaScript, gọi hàm hay truy cập `constructor`, `prototype`, `__proto__`. Template tối đa **256 KiB**, **2000 placeholder**, độ sâu JSON **100** và đường dẫn placeholder **500 ký tự**. Template lỗi bị từ chối trước khi ghi, giữ nguyên bản đã lưu.
+
+Qua API quản trị, response thông thường vẫn dùng `body`. Để gửi nguồn có placeholder không có dấu ngoặc kép, thêm trường tùy chọn `bodyTemplate` là chuỗi và đặt `body: null`. Ví dụ một phần tử trong mảng `responses` khi tạo/cập nhật endpoint:
+
+```json
+{
+  "id": "created",
+  "name": "Created review",
+  "status": 201,
+  "headers": {},
+  "body": null,
+  "bodyTemplate": "{\"productId\": {{body.productId}}, \"rating\": {{body.rating}}, \"userName\": \"{{body.userName}}\"}"
+}
+```
+
+`bodyTemplate` được ưu tiên khi có mặt. Muốn trở lại JSON tĩnh, bỏ trường này và gửi `body` mới. Các response JSON cũ vẫn hoạt động và có thể dùng placeholder trong chuỗi, ví dụ `{"name":"{{body.userName}}"}`. Request khớp rule cũng được dựng response từ template đã chọn.
 
 ## Cài đặt rule cho response
 
@@ -68,7 +116,7 @@ Tab **Logs (Nhật ký)** hiển thị tối đa **50 request gần nhất của
 
 Mock Studio có sẵn **30 endpoint** của năm tài nguyên `products`, `categories`, `banners`, `reviews`, `orders`. Chúng bắt đầu ở chế độ **Live**, nên tìm kiếm, lọc, phân trang, kiểm tra dữ liệu và CRUD của JSON Server tiếp tục hoạt động. Method và path của endpoint gốc được khóa; hãy nhân bản hoặc tạo endpoint mới để dùng đường dẫn khác.
 
-Bấm **Chỉnh JSON response** hoặc chuyển chế độ sang **Mock response** để trả response do bạn soạn. Response mock là dữ liệu tĩnh sau khi thay các mẫu chuỗi tham số; nó không tự lọc danh sách, tìm bản ghi theo ID hay tạo dữ liệu như Live. Các request POST/PUT/PATCH/DELETE ở chế độ Mock chỉ trả response đã cấu hình, không thay đổi các bản ghi trong database.
+Bấm **Chỉnh JSON response** hoặc chuyển chế độ sang **Mock response** để trả response do bạn soạn. Response mock được dựng từ JSON/template và dữ liệu request; nó không tự lọc danh sách, tìm bản ghi theo ID hay tạo dữ liệu như Live. Các request POST/PUT/PATCH/DELETE ở chế độ Mock chỉ trả response đã cấu hình, không thay đổi các bản ghi trong database.
 
 Chuyển lại **Live** hoặc tắt cấu hình mock để dùng JSON Server gốc. Nút xóa/khôi phục trên endpoint gốc xóa cấu hình mock cùng lịch sử của endpoint đó rồi đưa nó về Live; không xóa dữ liệu tài nguyên. Với endpoint tùy chỉnh, nút xóa loại bỏ endpoint cùng các response của nó. Tắt endpoint tùy chỉnh khiến đường dẫn đó không còn được endpoint này phục vụ.
 
